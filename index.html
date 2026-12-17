@@ -33,11 +33,27 @@ canvas{width:100%;height:210px;background:#111a2b;border-radius:12px}
 .hidden{display:none!important}.hint{border-left:3px solid var(--orange);padding:9px 11px;background:#2c281b;border-radius:7px;color:#fce7a4;font-size:12px;margin:10px 0}
 .ok{color:var(--accent)}.right{text-align:right}
 @media(min-width:650px){main{padding:22px}.grid.four{grid-template-columns:repeat(4,1fr)}}
+
+.rest-dock{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:9;max-width:740px;margin:0 auto;background:#1c2940f5;border:1px solid #53627a;border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px #0009;backdrop-filter:blur(14px)}
+.rest-dock .timer{font-size:30px;padding:0;min-width:92px;text-align:left}
+.rest-dock .dock-label{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.rest-dock button{padding:9px 11px;font-size:12px}
+body{padding-bottom:170px}
 </style>
 </head>
 <body>
 <header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>Твой тренировочный дневник</small></div><span class="pill" id="today"></span></div></header>
 <main id="app"></main>
+<div id="restDock" class="rest-dock hidden">
+  <div class="row">
+    <div><div class="dock-label">ОТДЫХ МЕЖДУ ПОДХОДАМИ</div><div class="timer" id="dockTimer">00:00</div></div>
+    <div class="row" style="gap:6px">
+      <button class="secondary" id="dockPause">Продолжить</button>
+      <button class="secondary" id="dockPlus30">+30с</button>
+      <button class="ghost" id="dockReset">Сброс</button>
+    </div>
+  </div>
+</div>
 <nav id="nav">
 <button data-tab="home" class="active"><b>⌂</b>Главная</button>
 <button data-tab="workout"><b>＋</b>Тренировка</button>
