@@ -1,65 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827"><meta name="description" content="Персональный дневник силовых тренировок">
-<link rel="manifest" href="manifest.webmanifest">
-<title>IronLog — тренировки</title>
-<style>
-:root{--bg:#0b1020;--panel:#151d30;--panel2:#1c2940;--line:#2b3850;--text:#f4f7fb;--muted:#9aa9bf;--accent:#a3e635;--accent2:#65d6c4;--red:#fb7185;--orange:#fbbf24}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
-header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(14px);padding:16px 16px 10px;border-bottom:1px solid var(--line)}
-h1{font-size:21px;margin:0;font-weight:850;letter-spacing:-.4px}header small{color:var(--muted)}
-main{max-width:760px;margin:auto;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#111a2b;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px;display:grid;gap:3px;justify-items:center}nav button.active{color:var(--accent)}nav b{font-size:19px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:27px;font-weight:850;letter-spacing:-1px}.section{font-size:17px;font-weight:800;margin:20px 0 10px}
-button,.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#18210c;font-weight:800;font-size:14px;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#4b202d;color:#fecdd3}
-button:disabled{opacity:.45}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);border-radius:12px;padding:12px}.metric .big{font-size:23px}
-.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.tabs button{white-space:nowrap}
-.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#111a2b}
-.set{display:grid;grid-template-columns:30px 1fr 1fr 42px;gap:7px;align-items:center;margin-top:8px}
-input,select{width:100%;background:#0b1323;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font:inherit;min-width:0}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
-label{font-size:12px;color:var(--muted);display:block;margin:8px 0 5px}
-.pill{display:inline-block;background:#29364d;color:#dbe7f5;border-radius:20px;padding:4px 8px;font-size:11px}
-.progress{height:7px;background:#28344a;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent)}
-.timer{font-size:40px;font-weight:900;text-align:center;padding:12px;color:var(--accent);font-variant-numeric:tabular-nums}
-canvas{width:100%;height:210px;background:#111a2b;border-radius:12px}
-.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
-.hidden{display:none!important}.hint{border-left:3px solid var(--orange);padding:9px 11px;background:#2c281b;border-radius:7px;color:#fce7a4;font-size:12px;margin:10px 0}
-.ok{color:var(--accent)}.right{text-align:right}
-@media(min-width:650px){main{padding:22px}.grid.four{grid-template-columns:repeat(4,1fr)}}
-
-.rest-dock{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:9;max-width:740px;margin:0 auto;background:#1c2940f5;border:1px solid #53627a;border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px #0009;backdrop-filter:blur(14px)}
-.rest-dock .timer{font-size:30px;padding:0;min-width:92px;text-align:left}
-.rest-dock .dock-label{font-size:10px;color:var(--muted);letter-spacing:.5px}
-.rest-dock button{padding:9px 11px;font-size:12px}
-body{padding-bottom:170px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>IronLog — Тренировочный дневник</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --card-2: #192440;
+      --border: #253356;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #a3e635;
+      --accent-text: #0b1020;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.4;
+      padding-bottom: 135px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .subtitle { font-size: 12px; color: var(--muted); }
+    .date-badge { background: var(--card-2); border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; font-size: 12px; color: var(--muted); }
+    main { max-width: 600px; margin: 0 auto; padding: 14px 14px 20px; }
+    h2 { margin: 0 0 12px; font-size: 19px; }
+    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 18px 0 8px; font-weight: 700; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .metric { background: var(--card-2); border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .metric .val { font-size: 18px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .metric .lbl { font-size: 11px; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .pill.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .pill.bad { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+    button {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active { transform: scale(0.98); }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.ghost { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 13px; }
+    button.danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.full { width: 100%; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .small { font-size: 12px; }
+    .muted { color: var(--muted); }
+    .hint {
+      background: rgba(148, 163, 184, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .set-grid {
+      display: grid;
+      grid-template-columns: 26px 1fr 1fr 42px 28px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .set-grid input[type="number"] { text-align: center; padding: 8px 4px; font-weight: 600; }
+    .set-check {
+      width: 26px;
+      height: 26px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0 auto;
+    }
+    .set-done { opacity: 0.65; }
+    .progress-bar { height: 7px; background: var(--bg); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+    .progress-bar > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+    /* Rest Timer Dock */
+    #restDock {
+      position: fixed;
+      bottom: 64px;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      background: #16203a;
+      border-top: 1px solid var(--accent);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    #restDock.hidden { display: none; }
+    .timer-num { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+    /* Bottom Nav */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: #0d1326;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 64px;
+    }
+    nav button {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+    }
+    nav button.active { color: var(--accent); }
+    nav button span.ico { font-size: 18px; line-height: 1; }
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 8, 17, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 16px 28px;
+    }
+    .tabs-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    canvas { width: 100%; height: 210px; background: var(--bg); border-radius: 10px; margin-top: 8px; }
+  </style>
 </head>
 <body>
-<header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>Твой тренировочный дневник</small></div><span class="pill" id="today"></span></div></header>
-<main id="app"></main>
-<div id="restDock" class="rest-dock hidden">
-  <div class="row">
-    <div><div class="dock-label">ОТДЫХ МЕЖДУ ПОДХОДАМИ</div><div class="timer" id="dockTimer">00:00</div></div>
-    <div class="row" style="gap:6px">
-      <button class="secondary" id="dockPause">Продолжить</button>
-      <button class="secondary" id="dockPlus30">+30с</button>
+  <header>
+    <div>
+      <div class="brand"><span class="dot"></span> IRONLOG</div>
+      <div class="subtitle">Тренировочный дневник</div>
+    </div>
+    <div class="date-badge" id="today"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="restDock" class="hidden">
+    <div>
+      <div class="small muted">ОТДЫХ</div>
+      <div class="timer-num" id="dockTimer">00:00</div>
+    </div>
+    <div class="row" style="gap:6px;">
+      <button class="secondary" id="dockPause" style="padding:8px 10px;">Пауза</button>
+      <button class="secondary" id="dockPlus30" style="padding:8px 10px;">+30с</button>
       <button class="ghost" id="dockReset">Сброс</button>
     </div>
   </div>
-</div>
-<nav id="nav">
-<button data-tab="home" class="active"><b>⌂</b>Главная</button>
-<button data-tab="workout"><b>＋</b>Тренировка</button>
-<button data-tab="history"><b>▤</b>История</button>
-<button data-tab="stats"><b>↗</b>Статистика</button>
-<button data-tab="profile"><b>⚙</b>Профиль</button>
-</nav>
-<script src="app.js"></script>
-</body></html>
+
+  <div id="modalBg" class="modal-bg hidden">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <nav id="nav">
+    <button data-tab="home" class="active"><span class="ico">⌂</span>Главная</button>
+    <button data-tab="workout"><span class="ico">＋</span>Тренировка</button>
+    <button data-tab="history"><span class="ico">▤</span>История</button>
+    <button data-tab="stats"><span class="ico">↗</span>Статистика</button>
+    <button data-tab="profile"><span class="ico">⚙</span>Профиль</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

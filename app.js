@@ -1,83 +1,145 @@
-const $=s=>document.querySelector(s), todayISO=()=>new Date().toISOString().slice(0,10);
-const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'});
-const defaults=[
-{name:'Жим штанги лёжа',sets:[[60,10],[70,10],[80,8],[85,6]],rest:150,group:'Грудь'},
-{name:'Chest Press',sets:[[65,12],[70,10],[75,8]],rest:120,group:'Грудь'},
-{name:'Pec Deck',sets:[[25,12],[30,10],[25,12]],rest:75,group:'Грудь'},
-{name:'Shoulder Press',sets:[[35,12],[40,10],[40,8]],rest:120,group:'Плечи'},
-{name:'Reverse Fly',sets:[[15,12],[15,12],[20,10]],rest:75,group:'Плечи'},
-{name:'Верхняя тяга к груди (Pulldown)',sets:[[50,12],[60,10],[65,10]],rest:120,group:'Спина'},
-{name:'Hammer Low Row',sets:[[35,12],[50,10],[55,8]],rest:120,group:'Спина'},
-{name:'Тяга нижнего блока узким хватом',sets:[[40,12],[45,10]],rest:90,group:'Спина'},
-{name:'Сгибание рук на скамье Скотта',sets:[[20,10],[20,10],[20,8]],rest:75,group:'Бицепс',note:'Вес записан в формате EZ-гриф + 20 кг; не сравнивать с абсолютным весом.'},
-{name:'Трицепс из-за головы в кроссовере',sets:[[15,12],[17.5,10],[17.5,10]],rest:75,group:'Трицепс',note:'Высота каретки 22.'},
-{name:'Leg Curl',sets:[[30,12],[35,10]],rest:90,group:'Ноги'},
-{name:'Leg Press',sets:[[50,10],[60,10]],rest:120,group:'Ноги',note:'Контролировать положение таза; не допускать подкручивания таза в нижней точке.'}
+const $ = s => document.querySelector(s);
+const todayISO = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' });
+const safe = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const defaults = [
+  { name: 'Жим штанги лёжа', sets: [[60, 10], [70, 10], [80, 8], [85, 8]], rest: 150, group: 'Грудь', note: 'Ноги на краю скамьи или степе, без моста. Пауза 1 сек на груди.' },
+  { name: 'Chest Press', sets: [[65, 12], [70, 10], [70, 10]], rest: 120, group: 'Грудь', note: 'Поясница и лопатки прижаты к спинке.' },
+  { name: 'Pec Deck', sets: [[25, 12], [25, 10], [25, 10]], rest: 75, group: 'Грудь', note: 'Сводить плечевые кости, в пике задержка 1 сек.' },
+  { name: 'Shoulder Press', sets: [[35, 12], [40, 10], [40, 8]], rest: 120, group: 'Плечи', note: 'Без прогиба в пояснице.' },
+  { name: 'Reverse Fly', sets: [[15, 12], [15, 12], [20, 10]], rest: 75, group: 'Плечи', note: 'Сиденье — позиция 5.' },
+  { name: 'Верхняя тяга к груди (Pulldown)', sets: [[50, 12], [60, 10], [70, 9]], rest: 120, group: 'Спина', note: 'Корпус вертикально, не отклоняться назад.' },
+  { name: 'Hammer Low Row', sets: [[35, 12], [50, 10], [55, 10]], rest: 120, group: 'Спина', note: 'Грудь прижата к подушке, низ спины расслаблен.' },
+  { name: 'Подтягивания широким хватом', sets: [[0, 8], [0, 8]], rest: 120, group: 'Спина', note: 'Собственный вес, запас 2 повтора.' },
+  { name: 'Сгибание рук на скамье Скотта', sets: [[20, 10], [20, 10], [20, 10]], rest: 75, group: 'Бицепс', note: 'Вес указан как блины на EZ-гриф (EZ + 20 кг).' },
+  { name: 'Поочередное сгибание с гантелями сидя', sets: [[10, 10], [10, 10]], rest: 75, group: 'Бицепс', note: 'Начинать строго с левой руки для выравнивания.' },
+  { name: 'Трицепс из-за головы в кроссовере', sets: [[15, 12], [17.5, 10], [17.5, 10]], rest: 75, group: 'Трицепс', note: 'Высота каретки — позиция 22. Пресс в тонусе.' },
+  { name: 'Leg Curl', sets: [[30, 12], [35, 10]], rest: 90, group: 'Ноги', note: 'Пресет 3/1, давить ахиллом, таз намертво прижат.' },
+  { name: 'Leg Press', sets: [[50, 10], [60, 10]], rest: 120, group: 'Ноги', note: 'Контролировать таз, не допускать подкручивания крестца.' },
+  { name: 'Гиперэкстензия без веса (ЛФК)', sets: [[0, 12], [0, 12]], rest: 60, group: 'ЛФК', note: 'Строго до прямой линии с ногами. При боли — заменить на позу ребёнка.' }
 ];
-const plans=[
-{id:'push',name:'Грудь + плечи + руки',focus:'Жимовой акцент',items:['Жим штанги лёжа','Chest Press','Pec Deck','Shoulder Press','Reverse Fly','Сгибание рук на скамье Скотта','Трицепс из-за головы в кроссовере']},
-{id:'pull',name:'Спина + руки',focus:'Тяговый акцент',items:['Верхняя тяга к груди (Pulldown)','Hammer Low Row','Тяга нижнего блока узким хватом','Reverse Fly','Сгибание рук на скамье Скотта','Трицепс из-за головы в кроссовере']},
-{id:'mixed',name:'Смешанная тренировка',focus:'Верх тела + ноги',items:['Верхняя тяга к груди (Pulldown)','Hammer Low Row','Chest Press','Reverse Fly','Трицепс из-за головы в кроссовере','Leg Curl']}
+
+const defaultPlans = [
+  { id: 'push', name: 'Грудь + плечи + руки', focus: 'Жимовой акцент', items: ['Жим штанги лёжа', 'Chest Press', 'Pec Deck', 'Shoulder Press', 'Сгибание рук на скамье Скотта', 'Трицепс из-за головы в кроссовере'] },
+  { id: 'pull', name: 'Спина + руки', focus: 'Тяговый акцент', items: ['Верхняя тяга к груди (Pulldown)', 'Hammer Low Row', 'Reverse Fly', 'Сгибание рук на скамье Скотта', 'Трицепс из-за головы в кроссовере'] },
+  { id: 'mixed', name: 'Смешанная (1 раз в неделю)', focus: 'Спина + грудь + руки', items: ['Верхняя тяга к груди (Pulldown)', 'Hammer Low Row', 'Chest Press', 'Reverse Fly', 'Сгибание рук на скамье Скотта', 'Трицепс из-за головы в кроссовере'] }
 ];
-const seed=[
-{date:'2026-11-04',name:'Грудь — жимовой акцент',ex:[['Жим штанги лёжа',[[60,12],[70,10],[80,8],[85,6],[90,7]]],['Chest Press',[[75,8],[70,10],[70,9]]],['Pec Deck',[[30,8],[25,12],[30,7]]],['Shoulder Press',[[35,12],[45,7],[35,8]]],['Трицепс из-за головы в кроссовере',[[20,10],[20,8],[17.5,7]]]]},
-{date:'2026-11-17',name:'Грудь',ex:[['Жим штанги лёжа',[[60,12],[70,10],[80,8],[85,6],[90,6],[70,10]]],['Chest Press',[[70,9],[75,10],[70,10]]],['Pec Deck',[[30,7],[25,10],[25,12]]],['Hammer Low Row',[[35,12],[50,10]]],['Shoulder Press',[[35,12],[40,10]]]]},
-{date:'2026-11-21',name:'Тяговая',ex:[['Pulldown',[[55,10],[60,10],[70,10],[50,10]]],['Hammer Low Row',[[35,12],[50,10],[55,10]]],['Жим штанги лёжа',[[75,8],[75,8],[75,8],[75,8],[75,8]]],['Reverse Fly',[[20,10],[20,10],[20,8]]]]},
-{date:'2026-11-28',name:'Грудь',ex:[['Жим штанги лёжа',[[60,10],[80,10],[80,10],[90,7]]],['Chest Press',[[70,10],[75,10],[70,10]]],['Pec Deck',[[30,9],[25,10],[25,14]]],['Hammer Low Row',[[40,12],[50,12],[55,10]]],['Shoulder Press',[[35,12],[40,9]]]]},
-{date:'2026-12-01',name:'Тяговый акцент',ex:[['Pulldown',[[55,11],[65,11],[75,10],[50,10]]],['Hammer Low Row',[[40,12],[50,10],[55,9]]],['Жим штанги лёжа',[[60,8],[70,8]]],['Leg Press',[[50,10],[60,10],[70,9]]],['Reverse Fly',[[20,10],[20,8]]]]},
-{date:'2026-12-09',name:'Спина + поддержка груди',ex:[['Pulldown',[[50,12],[60,10],[70,9]]],['Hammer Low Row',[[35,12],[50,10],[55,10],[50,10]]],['Chest Press',[[65,10],[70,10],[75,7],[65,9]]],['Reverse Fly',[[15,12],[15,12],[20,8],[15,12]]],['Трицепс из-за головы в кроссовере',[[15,12],[17.5,11],[17.5,10]]],['Leg Curl',[[30,12]]],['Leg Press',[[60,10],[60,10]]]]}
+
+const seed = [
+  { date: '2026-11-04', name: 'Грудь — жимовой акцент', back: 'Норм', ex: [['Жим штанги лёжа', [[60, 12], [70, 10], [80, 8], [85, 6], [90, 7]]], ['Chest Press', [[75, 8], [70, 10], [70, 9]]], ['Pec Deck', [[30, 8], [25, 12], [30, 7]]], ['Shoulder Press', [[35, 12], [45, 7], [35, 8]]], ['Трицепс из-за головы в кроссовере', [[20, 10], [20, 8], [17.5, 7]]]] },
+  { date: '2026-11-17', name: 'Грудь', back: 'Норм', ex: [['Жим штанги лёжа', [[60, 12], [70, 10], [80, 8], [85, 6], [90, 6], [70, 10]]], ['Chest Press', [[70, 9], [75, 10], [70, 10]]], ['Pec Deck', [[30, 7], [25, 10], [25, 12]]], ['Hammer Low Row', [[35, 12], [50, 10]]], ['Shoulder Press', [[35, 12], [40, 10]]]] },
+  { date: '2026-11-21', name: 'Тяговая', back: 'Норм', ex: [['Верхняя тяга к груди (Pulldown)', [[55, 10], [60, 10], [70, 10], [50, 10]]], ['Hammer Low Row', [[35, 12], [50, 10], [55, 10]]], ['Жим штанги лёжа', [[75, 8], [75, 8], [75, 8], [75, 8], [75, 8]]], ['Reverse Fly', [[20, 10], [20, 10], [20, 8]]], ['Сгибание рук на скамье Скотта', [[22.5, 12], [27.5, 7], [22.5, 9]]], ['Трицепс из-за головы в кроссовере', [[17.5, 11], [20, 10], [22.5, 10]]]] },
+  { date: '2026-11-28', name: 'Грудь', back: 'Норм', ex: [['Жим штанги лёжа', [[60, 10], [80, 10], [80, 10], [90, 7]]], ['Chest Press', [[70, 10], [75, 10], [70, 10]]], ['Pec Deck', [[30, 9], [25, 10], [25, 14]]], ['Hammer Low Row', [[40, 12], [50, 12], [55, 10]]], ['Shoulder Press', [[35, 12], [40, 9]]], ['Трицепс из-за головы в кроссовере', [[20, 10], [17.5, 11], [17.5, 10]]]] },
+  { date: '2026-12-05', name: 'Щадящий жим и руки', back: 'Обострение', ex: [['Жим штанги лёжа', [[60, 10], [70, 10], [80, 10]]], ['Chest Press', [[65, 10], [70, 10], [75, 10]]], ['Shoulder Press', [[35, 12], [35, 10], [35, 10]]], ['Pec Deck', [[25, 13], [25, 12], [25, 10]]], ['Reverse Fly', [[15, 13], [15, 13], [15, 12]]], ['Сгибание рук на скамье Скотта', [[20, 10], [20, 12]]], ['Трицепс из-за головы в кроссовере', [[15, 15], [20, 10], [17.5, 10]]]] },
+  { date: '2026-12-09', name: 'Спина + поддержка груди', back: 'Дискомфорт', ex: [['Верхняя тяга к груди (Pulldown)', [[50, 12], [60, 10], [70, 9]]], ['Hammer Low Row', [[35, 12], [50, 10], [55, 10], [50, 10]]], ['Chest Press', [[65, 10], [70, 10], [75, 7], [65, 9]]], ['Reverse Fly', [[15, 12], [15, 12], [20, 8], [15, 12]]], ['Трицепс из-за головы в кроссовере', [[15, 12], [17.5, 11], [17.5, 10]]], ['Leg Curl', [[30, 12]]], ['Leg Press', [[60, 10], [60, 10]]]] },
+  { date: '2026-12-16', name: 'Грудь + плечи + спина', back: 'Норм', ex: [['Жим штанги лёжа', [[60, 10], [70, 10], [80, 8], [85, 8]]], ['Chest Press', [[65, 12], [70, 6], [60, 7]]], ['Pec Deck', [[25, 7], [25, 9], [25, 9]]], ['Shoulder Press', [[35, 12], [40, 10], [40, 8]]], ['Reverse Fly', [[15, 12], [15, 12], [20, 9]]], ['Верхняя тяга к груди (Pulldown)', [[50, 12], [60, 10], [65, 10]]]] }
 ];
-let db=JSON.parse(localStorage.getItem('ironlog_db')||'null')||{history:seed,profile:{weight:71.5,height:'',waist:80,chest:101,armR:37,armL:36,shoulders:121},measurements:[],custom:[],active:null};
-let tab='home',timer=null,remaining=0,timerOn=false;
-function save(){localStorage.setItem('ironlog_db',JSON.stringify(db))}
-function exByName(n){return [...defaults,...db.custom].find(x=>x.name===n)||{name:n,sets:[[0,10],[0,10],[0,10]],rest:90,group:'Другое'}}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setTab(t){tab=t;render()}
-$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;setTab(b.dataset.tab)});
-function startPlan(id){let p=plans.find(x=>x.id===id);db.active={date:todayISO(),name:p.name,ex:p.items.map(n=>{let x=exByName(n);return{name:n,rest:x.rest,group:x.group, note:x.note||'',sets:x.sets.map(s=>({weight:s[0],reps:s[1],done:false}))}})};save();tab='workout';render()}
-function startCustom(){let name=prompt('Название тренировки');if(!name)return;db.active={date:todayISO(),name,ex:[]};save();tab='workout';render()}
-function addExercise(){let n=prompt('Название упражнения');if(!n)return;let w=Number(prompt('Стартовый вес, кг','20')||20),r=Number(prompt('Повторения','10')||10);db.active.ex.push({name:n,rest:90,group:'Другое',sets:[1,2,3].map(()=>({weight:w,reps:r,done:false}))});save();render()}
-function startTimer(sec){clearInterval(timer);remaining=sec;timerOn=true;tick();timer=setInterval(tick,1000)}
-function tick(){if(remaining<=0){clearInterval(timer);timer=null;timerOn=false;remaining=0;beep();render();return}remaining--;let el=$('#dockTimer');if(el)el.textContent=clock(remaining)}
-function clock(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function beep(){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.25)}catch(e){}}
-function updateSet(ei,si,key,val){let s=db.active.ex[ei].sets[si];s[key]=Number(val)||0;save()}
-function toggleSet(ei,si,checked){let s=db.active.ex[ei].sets[si];s.done=checked;save();if(checked)startTimer((db.active.ex[ei].rest||90));render()}
-function addSet(ei){let x=db.active.ex[ei],last=x.sets[x.sets.length-1]||{weight:0,reps:10};x.sets.push({weight:last.weight,reps:last.reps,done:false});save();render()}
-function finishWorkout(){if(!db.active)return;let done=db.active.ex.map(x=>({...x,sets:x.sets.map(s=>({...s}))}));db.history.push({date:db.active.date,name:db.active.name,ex:done.map(x=>[x.name,x.sets.filter(s=>s.done).map(s=>[s.weight,s.reps])]),durationMin:0});db.active=null;clearInterval(timer);timer=null;timerOn=false;remaining=0;save();tab='history';render()}
-function volume(ex){return ex.reduce((a,x)=>a+x[1].reduce((b,s)=>b+s[0]*s[1],0),0)}
-function totalSets(h){return h.ex.reduce((a,x)=>a+x[1].length,0)}
-function render(){let root=$('#app');$('#today').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'short'});$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='home')root.innerHTML=home();if(tab==='workout')root.innerHTML=workout();if(tab==='history')root.innerHTML=history();if(tab==='stats')root.innerHTML=stats();if(tab==='profile')root.innerHTML=profile();updateRestDock();bind()} 
-function updateRestDock(){let dock=$('#restDock');if(!dock)return;let visible=!!db.active&&tab==='workout';dock.classList.toggle('hidden',!visible);let t=$('#dockTimer');if(t)t.textContent=clock(remaining);let p=$('#dockPause');if(p)p.textContent=timerOn?'Пауза':'Продолжить';}
-function home(){let last=db.history[db.history.length-1],week=db.history.filter(h=>(Date.now()-new Date(h.date+'T12:00:00'))/86400000<7).length;return `<div class="card"><div class="row"><div><span class="pill">ПЕРСОНАЛЬНЫЙ ПЛАН</span><h2 style="margin:9px 0 3px">Тренируйся системно.</h2><div class="muted small">Фиксируй каждый подход — отслеживай прогресс.</div></div><div style="font-size:38px">🏋️</div></div><div class="grid four" style="margin-top:16px"><div class="metric"><div class="muted small">Вес</div><div class="big">${db.profile.weight||'—'}<small> кг</small></div></div><div class="metric"><div class="muted small">Талия</div><div class="big">${db.profile.waist||'—'}<small> см</small></div></div><div class="metric"><div class="muted small">Тренировок за 7 дней</div><div class="big">${week}</div></div><div class="metric"><div class="muted small">Всего тренировок</div><div class="big">${db.history.length}</div></div></div></div>
-<div class="section">Начать тренировку</div>${plans.map(p=>`<div class="card row"><div><b>${p.name}</b><div class="muted small">${p.focus} · ${p.items.length} упражнений</div></div><button data-plan="${p.id}">Старт</button></div>`).join('')}<button class="secondary" style="width:100%" id="custom">＋ Своя тренировка</button>
-<div class="section">Последняя тренировка</div><div class="card">${last?`<b>${safe(last.name)}</b><div class="muted small">${fmtDate(last.date)} · ${totalSets(last)} выполненных подходов</div>`:'Пока нет записей'}</div>
-<div class="hint">Тренировочные ограничения: без отказа и рывков; избегай тяжёлой осевой нагрузки и движений, вызывающих симптомы. Не используй приложение как замену назначениям врача.</div>`}
-function workout(){if(!db.active)return `<div class="card"><h2>Нет активной тренировки</h2><p class="muted">Выбери программу на главной или создай свою.</p><button id="goHome">К программам</button></div>`;
-let a=db.active,total=a.ex.reduce((s,x)=>s+x.sets.length,0),done=a.ex.reduce((s,x)=>s+x.sets.filter(z=>z.done).length,0);
-return `<div class="row"><div><span class="pill">АКТИВНАЯ ТРЕНИРОВКА</span><h2>${safe(a.name)}</h2><div class="muted small">${fmtDate(a.date)}</div></div><button class="danger" id="finish">Завершить</button></div><div class="card"><div class="row"><b>Выполнение</b><b>${done}/${total}</b></div><div class="progress" style="margin-top:9px"><i style="width:${total?done/total*100:0}%"></i></div></div>
-${a.ex.map((x,i)=>`<div class="exercise"><div class="row"><div><b>${safe(x.name)}</b><div class="muted small">${safe(x.group||'')} · отдых ${x.rest} сек</div></div><button class="ghost" data-addset="${i}">＋ Подход</button></div>${x.note?`<div class="hint">${safe(x.note)}</div>`:''}<div class="set small muted"><span>№</span><span>Вес, кг</span><span>Повторы</span><span>Готово</span></div>${x.sets.map((s,j)=>`<div class="set"><span>${j+1}</span><input type="number" step="0.5" value="${s.weight}" data-e="${i}" data-s="${j}" data-k="weight"><input type="number" value="${s.reps}" data-e="${i}" data-s="${j}" data-k="reps"><input type="checkbox" ${s.done?'checked':''} data-check="${i},${j}"></div>`).join('')}</div>`).join('')}
-<button class="secondary" style="width:100%;margin-bottom:10px" id="addEx">＋ Добавить упражнение</button><button style="width:100%" id="finish2">Завершить и сохранить тренировку</button>`}
-function history(){return `<h2>История тренировок</h2>${[...db.history].reverse().map((h,i)=>`<div class="card"><div class="row"><div><b>${safe(h.name)}</b><div class="muted small">${fmtDate(h.date)}</div></div><span class="pill">${totalSets(h)} подходов</span></div><div class="muted small" style="margin-top:9px">${h.ex.map(x=>safe(x[0])+': '+x[1].map(s=>s[0]+'×'+s[1]).join(', ')).join('<br>')}</div><div class="row" style="margin-top:10px"><span class="small muted">Объём: ${volume(h.ex).toLocaleString('ru-RU')} кг</span><button class="ghost" data-delete="${db.history.length-1-i}">Удалить</button></div></div>`).join('')||'<div class="card muted">История пока пуста.</div>'}`}
-function stats(){let all={};db.history.forEach(h=>h.ex.forEach(x=>x[1].forEach(s=>{let k=x[0];all[k]=all[k]||[];all[k].push({date:h.date,w:s[0],r:s[1]})})));let names=Object.keys(all);return `<h2>Статистика</h2><div class="grid"><div class="metric"><div class="muted small">Тренировок</div><div class="big">${db.history.length}</div></div><div class="metric"><div class="muted small">Общий тоннаж</div><div class="big">${db.history.reduce((s,h)=>s+volume(h.ex),0).toLocaleString('ru-RU')}</div><div class="small muted">кг × повторы</div></div></div><div class="section">Прогресс упражнений</div><div class="card"><label>Выбери упражнение</label><select id="statEx">${names.map(n=>`<option>${safe(n)}</option>`).join('')}</select><canvas id="chart" width="700" height="250"></canvas><div class="muted small">Показан максимальный рабочий вес в каждом зарегистрированном занятии. Исторические записи неполные — график отражает только внесённые данные.</div></div><div class="section">Лучшие зафиксированные веса</div>${names.map(n=>`<div class="listitem row"><span>${safe(n)}</span><b>${Math.max(...all[n].map(x=>x.w))} кг</b></div>`).join('')}`}
-function profile(){let p=db.profile;return `<h2>Профиль и замеры</h2><div class="card"><div class="grid"><div><label>Вес, кг</label><input id="pweight" type="number" step=".1" value="${p.weight||''}"></div><div><label>Рост, см</label><input id="pheight" type="number" value="${p.height||''}"></div><div><label>Талия, см</label><input id="pwaist" type="number" value="${p.waist||''}"></div><div><label>Грудь, см</label><input id="pchest" type="number" value="${p.chest||''}"></div><div><label>Бицепс правый, см</label><input id="parmR" type="number" step=".5" value="${p.armR||''}"></div><div><label>Бицепс левый, см</label><input id="parmL" type="number" step=".5" value="${p.armL||''}"></div><div><label>Плечи, см</label><input id="pshoulders" type="number" value="${p.shoulders||''}"></div></div><button id="saveProfile" style="width:100%;margin-top:14px">Сохранить параметры</button><button class="secondary" id="addMeasure" style="width:100%;margin-top:8px">＋ Добавить замер в историю</button></div>
-<div class="section">Данные и резервная копия</div><div class="card"><p class="muted small">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию, чтобы не потерять историю при очистке данных браузера или смене телефона.</p><div class="row"><button id="export">Экспорт JSON</button><label class="secondary" style="padding:10px;border-radius:10px">Импорт JSON<input type="file" id="import" accept=".json" hidden></label></div><button class="danger" id="reset" style="width:100%;margin-top:12px">Сбросить все данные</button></div>
-<div class="hint">Ограничения программы: не заложены становая тяга, приседания со штангой, румынская тяга, выпады и скручивания с отягощением. При новых прострелах, онемении или слабости прекращай упражнение и обращайся за медицинской оценкой.</div>`}
-function drawChart(name){let c=$('#chart');if(!c)return;let ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let pts=[];db.history.forEach(h=>h.ex.forEach(x=>{if(x[0]===name&&x[1].length)pts.push({d:h.date,w:Math.max(...x[1].map(s=>s[0]))})}));if(!pts.length){ctx.fillStyle='#9aa9bf';ctx.fillText('Нет данных',20,30);return}let max=Math.max(...pts.map(p=>p.w)),min=Math.min(...pts.map(p=>p.w));let pad=42;ctx.strokeStyle='#2b3850';ctx.lineWidth=1;for(let i=0;i<5;i++){let y=pad+i*(c.height-2*pad)/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(c.width-pad,y);ctx.stroke()}ctx.fillStyle='#9aa9bf';ctx.font='13px sans-serif';ctx.fillText(max+' кг',5,pad+5);ctx.fillText(min+' кг',5,c.height-pad);ctx.strokeStyle='#a3e635';ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>{let x=pad+(pts.length===1?0:i*(c.width-2*pad)/(pts.length-1)),y=c.height-pad-(p.w-min)/(max-min||1)*(c.height-2*pad);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();pts.forEach((p,i)=>{let x=pad+(pts.length===1?0:i*(c.width-2*pad)/(pts.length-1)),y=c.height-pad-(p.w-min)/(max-min||1)*(c.height-2*pad);ctx.fillStyle='#a3e635';ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill()})}
-function bind(){
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>startPlan(b.dataset.plan));$('#custom')?.addEventListener('click',startCustom);$('#goHome')?.addEventListener('click',()=>setTab('home'));
-document.querySelectorAll('[data-e]').forEach(i=>i.onchange=()=>updateSet(+i.dataset.e,+i.dataset.s,i.dataset.k,i.value));
-document.querySelectorAll('[data-check]').forEach(i=>i.onchange=()=>{let [e,s]=i.dataset.check.split(',').map(Number);toggleSet(e,s,i.checked)});
-document.querySelectorAll('[data-addset]').forEach(b=>b.onclick=()=>addSet(+b.dataset.addset));$('#addEx')?.addEventListener('click',addExercise);$('#finish')?.addEventListener('click',finishWorkout);$('#finish2')?.addEventListener('click',finishWorkout);
-$('#dockPause')?.addEventListener('click',()=>{if(timerOn){clearInterval(timer);timer=null;timerOn=false}else startTimer(remaining||90);updateRestDock()});$('#dockPlus30')?.addEventListener('click',()=>{remaining+=30;updateRestDock()});$('#dockReset')?.addEventListener('click',()=>{clearInterval(timer);timer=null;timerOn=false;remaining=0;updateRestDock()});
-document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Удалить тренировку из истории?')){db.history.splice(+b.dataset.delete,1);save();render()}});
-$('#statEx')?.addEventListener('change',e=>drawChart(e.target.value));if($('#statEx'))drawChart($('#statEx').value);
-$('#saveProfile')?.addEventListener('click',()=>{['weight','height','waist','chest','armR','armL','shoulders'].forEach(k=>{let el=$('#p'+k);db.profile[k]=el.value?Number(el.value):''});save();alert('Параметры сохранены');render()});
-$('#addMeasure')?.addEventListener('click',()=>{db.measurements.push({date:todayISO(),...db.profile});save();alert('Замер добавлен в историю')});
-$('#export')?.addEventListener('click',()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ironlog-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)});
-$('#import')?.addEventListener('change',async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.history||!x.profile)throw Error();db=x;save();alert('Резервная копия импортирована');render()}catch(err){alert('Не удалось прочитать файл резервной копии')}});
-$('#reset')?.addEventListener('click',()=>{if(confirm('Точно удалить всю историю и настройки?')){localStorage.removeItem('ironlog_db');location.reload()}});
+
+let rawDb = JSON.parse(localStorage.getItem('ironlog_db') || 'null');
+let db = rawDb || {
+  history: seed,
+  profile: { weight: 71.5, height: 175, waist: 80, chest: 101, armR: 37, armL: 36, shoulders: 121 },
+  measurements: [],
+  custom: [],
+  plans: defaultPlans,
+  active: null
+};
+if (!db.plans) db.plans = defaultPlans;
+if (!db.custom) db.custom = [];
+
+let tab = 'home', timer = null, remaining = 0, timerOn = false;
+
+function save() { localStorage.setItem('ironlog_db', JSON.stringify(db)); }
+function allExercises() { return [...defaults, ...db.custom]; }
+function exByName(n) {
+  const low = n.toLowerCase().trim();
+  return allExercises().find(x => x.name.toLowerCase() === low || x.name.toLowerCase().includes(low) || low.includes(x.name.toLowerCase()))
+    || { name: n.trim(), sets: [[0, 10], [0, 10], [0, 10]], rest: 90, group: 'Другое', note: '' };
 }
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
+
+function getLastSets(name) {
+  const low = name.toLowerCase().trim();
+  for (let i = db.history.length - 1; i >= 0; i--) {
+    const found = db.history[i].ex.find(x => x[0].toLowerCase() === low || x[0].toLowerCase().includes(low));
+    if (found && found[1].length) return { date: db.history[i].date, sets: found[1] };
+  }
+  return null;
+}
+
+function ensureExerciseInCatalog(name, sets, note = '', group = 'Свои') {
+  const clean = name.trim();
+  if (!clean) return;
+  const exists = allExercises().some(x => x.name.toLowerCase() === clean.toLowerCase());
+  if (!exists) {
+    db.custom.push({
+      name: clean,
+      sets: sets && sets.length ? sets.map(s => [s.weight || 0, s.reps || 10]) : [[0, 10], [0, 10], [0, 10]],
+      rest: 90,
+      group,
+      note
+    });
+  }
+}
+
+// --- ПАРСЕР ТРЕНИРОВКИ ОТ ИИ ---
+function parseAIWorkout(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  let title = 'Тренировка по плану ИИ';
+  const exercises = [];
+  let current = null;
+
+  for (const line of lines) {
+    if (/^тренировка/i.test(line)) {
+      title = line.replace(/^тренировка[^—–-]*[—–-]\s*/i, '').trim() || line;
+      continue;
+    }
+    if (/^фокус:/i.test(line)) {
+      title = line.replace(/^фокус:\s*/i, '').trim();
+      continue;
+    }
+    if (/^(разминка|заминка|правила|нюанс)/i.test(line)) continue;
+
+    // Заголовок упражнения: "1. Жим штанги лежа (ноги на скамье)"
+    const exMatch = line.match(/^\d+[\.\)]\s*(.+)$/);
+    if (exMatch) {
+      if (current) exercises.push(current);
+      let rawName = exMatch[1].replace(/\*\*/g, '').trim();
+      let note = '';
+      const paren = rawName.match(/\(([^)]+)\)/);
+      if (paren) {
+        note = paren[1];
+        rawName = rawName.replace(/\([^)]+\)/g, '').trim();
+      }
+      const catalog = exByName(rawName);
+      current = {
+        name: catalog.sets[0][0] > 0 || allExercises().some(a => a.name.toLowerCase() === rawName.toLowerCase()) ? catalog.name : rawName,
+        rest: catalog.rest || 90,
+        group: catalog.group || 'Из плана ИИ',
+        note: note || catalog.note || '',
+        sets: []
+      };
+      continue;
+    }
+
+    // Подход: "• 80кг х 8-10 (пауза 1 сек)" или "- EZ + 20кг x 10-12 (3 подхода)"
+    if (current && /^[•\-\*]/.test(line)) {
+      const cleanLine = line.replace(/^[•\-\*]\s*/, '').replace(/\*\*/g, '');
+      if (/разминка/i.test(cleanLine) && !/\d/.test(cleanLine)) continue;
+
+      let setNote = '';
+      let repeatCount = 1;
+      const pMatch = cleanLine.match(/\(([^)]+)\)/);
+      if (pMatch) {
+        setNote = pMatch[1];
+        const repSets = setNote.match(/(\d+)\s*(?:рабочих\s*)?подход/i);
+        if (repSets) repeatCount = Math.min(8, Math.max(1, Number(repSets[1])));
+      }
+
+      // Парсим вес и повторы: ищем паттерн "число [кг] х число"
+      const wrMatch = cleanLine.match(/(\d+(?:[.,]\d+)?)\s*(?:кг)?\s*[xх×]\s*(\d+)/i);
+      if (wrMatch) {
