@@ -19,3 +19,11 @@ Safety notes:
 - Body visualizations and recovery indicators are estimates, not medical measurements or diagnoses.
 - Bodyweight volume for historical sessions uses the current recorded body mass when no dated body-mass snapshot is associated with that session.
 - Migration creates a full localStorage snapshot before changing data. Keep a separate JSON export as an additional backup.
+
+
+Обновление v3.1.0 (19.12.2026):
+- В профиле и на главной используется одна увеличенная фронтальная модель тела; боковая и задняя проекции убраны.
+- Модель стала детальнее: симметричные группы мышц, грудные мышцы, плечи, руки, пресс, косые мышцы, квадрицепсы и голени; форма масштабируется по росту, окружностям, проценту жира и скелетной мышечной массе.
+- Галочки выполненных подходов увеличены до 44×44 px для удобного нажатия на Android.
+- На главной странице добавлена заметная версия приложения 3.1.0 и номер сборки.
+- Версия кеша Service Worker обновлена до v7, чтобы браузер загрузил новые файлы.
