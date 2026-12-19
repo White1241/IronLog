@@ -16,8 +16,18 @@ Implemented in this build
 - Updated PWA cache version and offline asset list.
 - Preserved the legacy localStorage key `ironlog_db`, existing workout history, text import, library, timer, and JSON format.
 
+Follow-up update — Athlete System v2.1
+- Rebuilt the front-view body model from height, weight, body-fat estimate and available circumference measurements.
+- Enforced bilateral mirroring; left/right arm and leg measurements are averaged for a symmetric default model.
+- Added approximate soft-tissue/abdomen response when weight or body-fat values change and direct circumference measurements are missing or changed.
+- Added independent athlete profiles with create/switch actions; each athlete has isolated history, measurements, goals, active workout and records.
+- Added full reset for the current athlete; static workout plans, default set prescriptions and reusable custom exercise/approach templates remain shared.
+- Added a complete Markdown report export for AI review, including measurements, workout history, estimated 1RM, records, goals and muscle-group workload.
+- Kept JSON backup/import as a separate full-fidelity restore format.
+- Incremented the service-worker cache to v5.
+
 Known limitations / next iteration
-- Body silhouette is schematic and adjusts only in a limited way from available circumference data; it is not a precise body model.
+- The body visualization is a proportion-based 2D front projection, not a medical or true 3D scan. Circumference-to-width mapping is an estimate; a side view and richer body-shape calibration could be added later.
 - Recovery labels are informational and based on logged volume and elapsed time, not physiology or medical data.
 - Custom arbitrary date ranges, detailed measurement trend charts for every body part, richer PR event notifications, and advanced goal achievements remain for a later iteration.
 - Automated real-device Android/PWA installation and offline cache testing still need to be done on the target device/host.
