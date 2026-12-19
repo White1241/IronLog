@@ -1,33 +1,21 @@
-IRONLOG ATHLETE SYSTEM v2 — CHANGELOG
+IRONLOG ATHLETE SYSTEM v3 — CHANGELOG
 
-Implemented in this build
-- Reworked home screen into a green retro-terminal Athlete Status dashboard.
-- Added body-measurement profile fields and dated measurement snapshots.
-- Added custom user-defined measurement fields.
-- Added body-measurement date comparison for shared metrics.
-- Added Epley estimated 1RM per exercise, with optional RIR capture during a workout.
-- Added 1RM trend chart and historical best estimate per exercise.
-- Added per-exercise best weight, reps and workout-volume records.
-- Added muscle-group workload summaries for 7 and 30 days, plus last-load status.
-- Added training calendar and configurable athlete goals.
-- Added backup reminder interval and last-export date.
-- Added pre-import local snapshot and restore control.
-- Improved completed-set deletion with a short undo action.
-- Updated PWA cache version and offline asset list.
-- Preserved the legacy localStorage key `ironlog_db`, existing workout history, text import, library, timer, and JSON format.
+Source baseline: the latest user-provided IronLog app.js, athlete.js, athlete.css, index.html, PWA manifest, icons and service worker.
 
-Follow-up update — Athlete System v2.1
-- Rebuilt the front-view body model from height, weight, body-fat estimate and available circumference measurements.
-- Enforced bilateral mirroring; left/right arm and leg measurements are averaged for a symmetric default model.
-- Added approximate soft-tissue/abdomen response when weight or body-fat values change and direct circumference measurements are missing or changed.
-- Added independent athlete profiles with create/switch actions; each athlete has isolated history, measurements, goals, active workout and records.
-- Added full reset for the current athlete; static workout plans, default set prescriptions and reusable custom exercise/approach templates remain shared.
-- Added a complete Markdown report export for AI review, including measurements, workout history, estimated 1RM, records, goals and muscle-group workload.
-- Kept JSON backup/import as a separate full-fidelity restore format.
-- Incremented the service-worker cache to v5.
+Implemented in v3:
+- Versioned localStorage migration with a complete pre-migration snapshot before writes; migrates the active athlete and all registered athlete stores; migration is idempotent.
+- Canonical exercise aliases and catalog deduplication, including Pulldown; muscle-group corrections for incline barbell bench press, dips and seated alternating dumbbell curls.
+- One-time correction of the 2026-11-21 Scott bench EZ-bar values by subtracting 10 kg; source date, reps and workout history retained.
+- Body-composition profile fields for body-fat %, skeletal muscle mass, fat mass and lean body mass; 3-view symmetric proportional model (front/side/back) responds to fat and muscle inputs and circumference measurements.
+- Bodyweight exercise volume uses current body mass plus any added load for pull-ups and dips while retaining the logged external-load field.
+- Workout completion records subjective session feeling; per-set comments are captured in the workout UI and retained in reports.
+- AI text import preserves pause/tempo notes on set lines where detected.
+- Full Markdown athlete report includes measurements, training history, per-set notes, session feeling, strength estimates, records, goals, muscle workload and templates; empty profile fields are omitted.
+- Estimated 1RM excludes Pec Deck, Reverse Fly and sets above 10 reps.
+- Data-quality warnings, simple recent-load/recovery heuristics, and non-destructive anomaly alerts.
+- Added migration restore control and updated PWA cache to v6.
 
-Known limitations / next iteration
-- The body visualization is a proportion-based 2D front projection, not a medical or true 3D scan. Circumference-to-width mapping is an estimate; a side view and richer body-shape calibration could be added later.
-- Recovery labels are informational and based on logged volume and elapsed time, not physiology or medical data.
-- Custom arbitrary date ranges, detailed measurement trend charts for every body part, richer PR event notifications, and advanced goal achievements remain for a later iteration.
-- Automated real-device Android/PWA installation and offline cache testing still need to be done on the target device/host.
+Safety notes:
+- Body visualizations and recovery indicators are estimates, not medical measurements or diagnoses.
+- Bodyweight volume for historical sessions uses the current recorded body mass when no dated body-mass snapshot is associated with that session.
+- Migration creates a full localStorage snapshot before changing data. Keep a separate JSON export as an additional backup.
