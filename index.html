@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827"><meta name="description" content="Персональный дневник силовых тренировок">
+<meta name="theme-color" content="#0b140d"><meta name="description" content="Персональный дневник силовых тренировок">
 <link rel="manifest" href="manifest.webmanifest">
-<title>IronLog — тренировки</title>
+<title>IronLog — Athlete System</title>
+<link rel="stylesheet" href="athlete.css">
 <style>
 :root{--bg:#0b1020;--panel:#151d30;--panel2:#1c2940;--line:#2b3850;--text:#f4f7fb;--muted:#9aa9bf;--accent:#a3e635;--accent2:#65d6c4;--red:#fb7185;--orange:#fbbf24}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
@@ -47,7 +48,7 @@ textarea{width:100%;background:#0b1323;border:1px solid var(--line);border-radiu
 </style>
 </head>
 <body>
-<header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>Твой тренировочный дневник</small></div><span class="pill" id="today"></span></div></header>
+<header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>ATHLETE SYSTEM // TRAINING LOG</small></div><span class="pill" id="today"></span></div></header>
 <main id="app"></main>
 <div id="restDock" class="rest-dock hidden">
   <div class="row">
@@ -67,4 +68,6 @@ textarea{width:100%;background:#0b1323;border:1px solid var(--line);border-radiu
 <button data-tab="profile"><b>⚙</b>Профиль</button>
 </nav>
 <script src="app.js"></script>
+<script src="athlete.js"></script>
+<script>render();</script>
 </body></html>

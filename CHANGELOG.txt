@@ -1,0 +1,23 @@
+IRONLOG ATHLETE SYSTEM v2 — CHANGELOG
+
+Implemented in this build
+- Reworked home screen into a green retro-terminal Athlete Status dashboard.
+- Added body-measurement profile fields and dated measurement snapshots.
+- Added custom user-defined measurement fields.
+- Added body-measurement date comparison for shared metrics.
+- Added Epley estimated 1RM per exercise, with optional RIR capture during a workout.
+- Added 1RM trend chart and historical best estimate per exercise.
+- Added per-exercise best weight, reps and workout-volume records.
+- Added muscle-group workload summaries for 7 and 30 days, plus last-load status.
+- Added training calendar and configurable athlete goals.
+- Added backup reminder interval and last-export date.
+- Added pre-import local snapshot and restore control.
+- Improved completed-set deletion with a short undo action.
+- Updated PWA cache version and offline asset list.
+- Preserved the legacy localStorage key `ironlog_db`, existing workout history, text import, library, timer, and JSON format.
+
+Known limitations / next iteration
+- Body silhouette is schematic and adjusts only in a limited way from available circumference data; it is not a precise body model.
+- Recovery labels are informational and based on logged volume and elapsed time, not physiology or medical data.
+- Custom arbitrary date ranges, detailed measurement trend charts for every body part, richer PR event notifications, and advanced goal achievements remain for a later iteration.
+- Automated real-device Android/PWA installation and offline cache testing still need to be done on the target device/host.
