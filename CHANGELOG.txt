@@ -40,3 +40,12 @@ IRONLOG ATHLETE SYSTEM v3.2.0 — 20.12.2026
 - Added duplicate-finish guard and stable report preview/edit actions.
 - Prevented starting/importing a new workout over an existing active draft; added explicit cancel-workout action.
 - Reports now show only the maximum estimated 1RM per session, exclude Pec Deck/Reverse Fly and filter warm-up weights below 70% of that exercise's session maximum.
+
+
+IRONLOG ATHLETE SYSTEM v3.3.0 — 20.12.2026
+- Replaced the geometric silhouette with an original, softer anatomical-style front SVG; retains dynamic proportions from body-fat percentage, muscle mass and body measurements.
+- Added dedicated removal-button column for sets; cross icon visually compact and separated from the comment field, while retaining a large touch target.
+- Fixed per-set RIR reporting, including RIR 0; added RIR to full athlete export and history display.
+- Added activity-only classification for hyperextensions, ordinary pull-ups, push-ups, abs, planks and warm-up/charging movements; these remain in workout reports but are excluded from strength tonnage.
+- Added separate activity count (sets/reps) in session reports and weekly working-set counts by muscle group in analytics.
+- Bumped application version to 3.3.0 and Service Worker cache to v9.

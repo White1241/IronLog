@@ -78,3 +78,11 @@ IRONLOG ATHLETE SYSTEM — Android-friendly тренировочный днев�
 - Предупреждение beforeunload зависит от поддержки браузером и может не показываться при принудительном завершении Android-процесса. Автосохранение черновика от этого не зависит.
 - В активной тренировке добавлена команда отмены черновика; запуск новой тренировки блокируется, пока предыдущая не продолжена или не отменена.
 - В отчёте тренировки и полном отчёте атлета показывается только максимальный расчётный 1ПМ за каждую тренировку; разминочные веса отсекаются по порогу 70% от максимального веса упражнения, Pec Deck и Reverse Fly исключены.
+
+
+IRONLOG 3.3.0
+- Reports now include per-set RIR values, including zero.
+- Activity-only exercise types are not included in strength tonnage.
+- Analytics includes weekly working sets by muscle group.
+- Set removal control has its own column and no longer overlaps comments.
+- Body model uses a new anatomical-style front illustration.
