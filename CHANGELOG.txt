@@ -49,3 +49,12 @@ IRONLOG ATHLETE SYSTEM v3.3.0 — 20.12.2026
 - Added activity-only classification for hyperextensions, ordinary pull-ups, push-ups, abs, planks and warm-up/charging movements; these remain in workout reports but are excluded from strength tonnage.
 - Added separate activity count (sets/reps) in session reports and weekly working-set counts by muscle group in analytics.
 - Bumped application version to 3.3.0 and Service Worker cache to v9.
+
+
+IRONLOG 3.4.0 — 20.12.2026
+- Simplified analytics overview: recent workouts, working sets and strength volume only.
+- Consolidated working-weight and estimated-1RM trends into one chart with a metric selector.
+- Moved PRs, muscle workload, training balance, data-quality warnings and recovery heuristics into collapsed detail sections.
+- Removed the exercise catalog dump from statistics; exercise selection remains available for the trend chart.
+- No database schema migration; workout history, measurements, goals, templates, localStorage key and JSON compatibility are preserved.
+- Service worker cache bumped to v10.

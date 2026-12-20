@@ -61,3 +61,19 @@ input,select,textarea{background:#0b1323;border-color:#34445f;color:#f4f7fb}labe
 .set>.row{min-width:48px;min-height:48px;justify-content:center;gap:4px!important}
 .body-model-single{background:radial-gradient(ellipse at 50% 30%,#24344d 0%,#151f32 70%);border-color:#34445f}
 .app-version{border-color:#2b3850;color:#9aa9bf}.app-version span{color:#a3e635}
+
+
+/* 3.4.0 analytics — mobile-first hierarchy and details on demand */
+.v34-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v34-summary-grid .metric:last-child{grid-column:1/-1}
+.v34-chart-card{padding:12px}
+.v34-chart-card canvas{display:block;width:100%;height:auto;min-height:190px;margin:10px 0 8px}
+.v34-chart-card label{margin-top:7px}
+.v34-detail{margin:8px 0;padding:0 12px}
+.v34-detail summary{cursor:pointer;list-style:none;padding:13px 20px 13px 0;color:var(--text);font-weight:700;font-size:13px;position:relative}
+.v34-detail summary::-webkit-details-marker{display:none}
+.v34-detail summary:after{content:'＋';position:absolute;right:0;color:var(--accent);font-size:17px;top:10px}
+.v34-detail[open] summary:after{content:'−'}
+.v34-detail[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.v34-detail .bar-row{grid-template-columns:minmax(65px,90px) 1fr 32px}
+@media(min-width:520px){.v34-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v34-summary-grid .metric:last-child{grid-column:auto}}

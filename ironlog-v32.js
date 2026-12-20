@@ -73,8 +73,8 @@ render=function(){_v31Render();v32TimerPaint();};
 setTimeout(()=>{v32OfferRecovery().catch(e=>console.warn('Recovery check failed',e))},0);
 
 /* IronLog 3.3.0 — anatomical front model, RIR-complete reports, activity-only exercise accounting. */
-const IRONLOG_VERSION='3.3.0';
-const IRONLOG_BUILD='2026.12.20-r2';
+const IRONLOG_VERSION='3.4.0';
+const IRONLOG_BUILD='2026.12.20-r3';
 function v33ActivityOnly(name,meta={}){
  const n=String(name||'').toLocaleLowerCase('ru');
  if(meta.trainingCategory==='activity'||meta.activityOnly===true)return true;
@@ -152,3 +152,82 @@ const _v33FullReport=fullAthleteReport;
 fullAthleteReport=function(){let t=_v33FullReport(),rows=[];(db.history||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(h=>(h.ex||[]).forEach(raw=>{let n=exName(raw),d=(h.details||[]).find(x=>canonicalExerciseName(x.name).toLowerCase()===canonicalExerciseName(n).toLowerCase()),ss=d?.sets?.length?d.sets:allSets(raw),vals=ss.map((s,i)=>s&&s.rir!==undefined&&s.rir!==null&&s.rir!==''?`${i+1}: RIR ${Number(s.rir)}`:null).filter(Boolean);if(vals.length)rows.push(`- ${h.date} · ${n}: ${vals.join('; ')}`)}));return t+'\n\n## RIR по сохранённым подходам\n'+(rows.length?rows.join('\n'):'Значения RIR не сохранены.')};
 const _v33Home=home;
 home=function(){return _v33Home().replaceAll('3.2.0','3.3.0').replaceAll('3.2','3.3').replaceAll('2026.12.20-r1',IRONLOG_BUILD)};
+
+
+/* IronLog 3.4.0 — simplified analytics: one useful overview, details on demand. */
+function v34PeriodWorkouts(days){
+ const now=new Date(localISO()+'T23:59:59');
+ return (db.history||[]).filter(h=>{const d=new Date(workoutDate(h)+'T12:00:00');const age=(now-d)/86400000;return Number.isFinite(+d)&&age>=0&&age<days});
+}
+function v34StrengthVolumeForWorkout(h){
+ let total=0;(h.ex||[]).forEach(raw=>{const name=exName(raw),key=canonicalExerciseName(name).toLowerCase(),detail=(h.details||[]).find(x=>canonicalExerciseName(x.name).toLowerCase()===key),meta=detail||(!Array.isArray(raw)?raw:{});if(v33ActivityOnly(name,meta))return;const sets=detail?.sets?.length?detail.sets:allSets(raw);sets.filter(s=>s.done!==false).forEach(s=>{const weight=Number(s.weight??s[0])||0,reps=Number(s.reps??s[1])||0;total+=(isBodyweightExercise(name)?(Number(currentValue('weight'))||0)+weight:weight)*reps})});return total;
+}
+function v34LastStrengthDates(){
+ const out={};(db.history||[]).forEach(h=>(h.ex||[]).forEach(raw=>{const name=exName(raw),key=canonicalExerciseName(name).toLowerCase(),detail=(h.details||[]).find(x=>canonicalExerciseName(x.name).toLowerCase()===key),meta=detail||(!Array.isArray(raw)?raw:{});if(v33ActivityOnly(name,meta))return;const sets=detail?.sets?.length?detail.sets:allSets(raw);if(!sets.some(s=>s.done!==false&&(Number(s.reps??s[1])||0)>0))return;const group=meta.group||exGroup(raw),date=workoutDate(h);if(!out[group]||date>out[group])out[group]=date}));return out;
+}
+function v34WorkingSets(days){
+ const now=new Date(localISO()+'T23:59:59'),out={};
+ (db.history||[]).forEach(h=>{
+  const d=new Date(workoutDate(h)+'T12:00:00'),age=(now-d)/86400000;if(!Number.isFinite(+d)||age<0||age>=days)return;
+  (h.ex||[]).forEach(raw=>{
+   const name=exName(raw),detail=(h.details||[]).find(x=>canonicalExerciseName(x.name).toLowerCase()===canonicalExerciseName(name).toLowerCase()),meta=detail||(!Array.isArray(raw)?raw:{});
+   if(v33ActivityOnly(name,meta))return;
+   const group=meta.group||exGroup(raw),sets=detail?.sets?.length?detail.sets:allSets(raw),count=sets.filter(s=>s.done!==false&&(Number(s.reps??s[1])||0)>0).length;
+   if(count){out[group]??=0;out[group]+=count}
+  });
+ });
+ return out;
+}
+function v34ChartPoints(name,mode){
+ const key=canonicalExerciseName(name).toLowerCase(),byDate=new Map();
+ if(mode==='e1rm'){
+  exerciseMetrics(name).forEach(x=>{const old=byDate.get(x.date);if(!old||x.e1rm>old.value)byDate.set(x.date,{date:x.date,value:x.e1rm,meta:`${x.weight} кг × ${x.reps}`})});
+ }else{
+  (db.history||[]).forEach(h=>(h.ex||[]).forEach(raw=>{
+   if(canonicalExerciseName(exName(raw)).toLowerCase()!==key)return;
+   const detail=(h.details||[]).find(x=>canonicalExerciseName(x.name).toLowerCase()===key),sets=detail?.sets?.length?detail.sets:allSets(raw),valid=sets.filter(s=>s.done!==false&&(Number(s.reps??s[1])||0)>0).map(s=>Number(s.weight??s[0])||0);
+   if(!valid.length)return;const value=Math.max(...valid),old=byDate.get(workoutDate(h));if(!old||value>old.value)byDate.set(workoutDate(h),{date:workoutDate(h),value,meta:'максимальный рабочий вес'});
+  }));
+ }
+ return [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+function v34DrawAnalytics(){
+ const canvas=$('#analyticsChart'),name=$('#analyticsExercise')?.value,mode=$('#analyticsMetric')?.value||'weight';if(!canvas)return;
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,pad={l:48,r:16,t:22,b:38};ctx.clearRect(0,0,w,h);
+ const points=name?v34ChartPoints(name,mode):[];ctx.font='12px system-ui';ctx.fillStyle='#9aa9bf';
+ if(!points.length){ctx.fillText('Пока нет данных для графика',pad.l,36);const info=$('#analyticsSummary');if(info)info.textContent='Выбери упражнение с сохранённой историей подходов.';return}
+ const values=points.map(p=>p.value),rawMin=Math.min(...values),rawMax=Math.max(...values),spread=rawMax-rawMin||Math.max(1,rawMax*.08),min=Math.max(0,rawMin-spread*.18),max=rawMax+spread*.18;
+ for(let i=0;i<5;i++){const y=pad.t+i*(h-pad.t-pad.b)/4;ctx.strokeStyle='#2b3850';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();const val=max-i*(max-min)/4;ctx.fillStyle='#9aa9bf';ctx.textAlign='right';ctx.fillText(`${val.toFixed(0)} кг`,pad.l-7,y+4)}
+ const xAt=i=>pad.l+(points.length===1?(w-pad.l-pad.r)/2:i*(w-pad.l-pad.r)/(points.length-1)),yAt=v=>h-pad.b-(v-min)/(max-min||1)*(h-pad.t-pad.b);
+ ctx.strokeStyle='#a3e635';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>{const x=xAt(i),y=yAt(p.value);if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();
+ points.forEach((p,i)=>{const x=xAt(i),y=yAt(p.value);ctx.fillStyle='#d5ff91';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()});
+ ctx.fillStyle='#9aa9bf';ctx.textAlign='center';[0,Math.floor((points.length-1)/2),points.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>ctx.fillText(fmtDate(points[i].date),xAt(i),h-12));
+ const last=points.at(-1),first=points[0],change=last.value-first.value,delta=points.length>1?` · ${change>=0?'+':''}${change.toFixed(1)} кг от первой записи`:'';
+ const info=$('#analyticsSummary');if(info)info.textContent=`Последнее: ${last.value.toFixed(1)} кг · ${fmtDate(last.date)}${delta}. ${mode==='e1rm'?'Расчётный 1ПМ по Эпли — оценка, не фактически проверенный максимум.':'Максимальный рабочий вес за тренировку.'}`;
+}
+function v34Stats(){
+ const sessions=v34PeriodWorkouts(30),sets7=v34WorkingSets(7),sets30=v34WorkingSets(30),total7=Object.values(sets7).reduce((a,b)=>a+b,0),volume30=sessions.reduce((a,h)=>a+v34StrengthVolumeForWorkout(h),0);
+ const names=[...new Set((db.history||[]).flatMap(h=>(h.ex||[]).map(exName)).map(canonicalExerciseName))].sort((a,b)=>a.localeCompare(b,'ru'));
+ const groups=Object.entries(sets30).sort((a,b)=>b[1]-a[1]),maxGroup=Math.max(1,...groups.map(x=>x[1])),lastStrength=v34LastStrengthDates();
+ const records=Object.entries(personalRecords()||{}).filter(([n])=>!v33ActivityOnly(n)).sort((a,b)=>(b[1].maxWeight||0)-(a[1].maxWeight||0));
+ const warnings=dataQualityWarnings(),recovery=recoverySummary();
+ return `<h2>АНАЛИТИКА</h2><p class="muted small" style="margin-top:-4px">Короткая сводка — сверху. Подробные таблицы и проверки открываются по необходимости.</p><div class="tabs"><button id="statsOverview">Обзор</button><button class="secondary" id="statsCalendar">Календарь</button><button class="secondary" id="statsGoals">Цели</button></div><div id="statsPanel">
+ <div class="mini-grid v34-summary-grid"><div class="metric"><div class="metric-caption">Тренировки · 30 дней</div><div class="metric-value">${sessions.length}</div></div><div class="metric"><div class="metric-caption">Рабочие подходы · 7 дней</div><div class="metric-value">${total7}</div></div><div class="metric"><div class="metric-caption">Силовой объём · 30 дней</div><div class="metric-value">${volume30.toLocaleString('ru-RU')}</div><div class="metric-note">кг × повторы, без ЛФК/ОФП</div></div></div>
+ <div class="section">Динамика силы</div><div class="card v34-chart-card"><label for="analyticsExercise">Упражнение</label><select id="analyticsExercise">${names.length?names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join(''):'<option value="">Нет сохранённых упражнений</option>'}</select><label for="analyticsMetric">Показатель</label><select id="analyticsMetric"><option value="weight">Максимальный рабочий вес</option><option value="e1rm">Расчётный 1ПМ</option></select><canvas id="analyticsChart" width="700" height="260"></canvas><div id="analyticsSummary" class="small muted" aria-live="polite"></div></div>
+ <div class="section">Подробная аналитика</div>
+ <details class="card v34-detail"><summary>Нагрузка по мышечным группам · 30 дней</summary>${groups.length?groups.map(([g,n])=>`<div class="bar-row"><span>${safe(g)}</span><div class="bar-track"><i style="width:${Math.min(100,n/maxGroup*100)}%"></i></div><b>${n}</b></div>`).join(''):'<div class="muted small">Нет классифицированных силовых подходов.</div>'}<div class="small muted">Считаются рабочие подходы; ЛФК, зарядка и активность не смешиваются с силовой нагрузкой.</div></details>
+ <details class="card v34-detail"><summary>Личные рекорды (${records.length})</summary>${records.length?records.map(([n,r])=>`<div class="listitem"><div class="row"><b>${safe(n)}</b><b class="status-good">${r.maxWeight} кг</b></div><div class="small muted">Макс. повторений: ${r.maxReps} · лучший объём: ${Number(r.bestVolume||0).toLocaleString('ru-RU')}</div></div>`).join(''):'<div class="muted small">Рекордов пока нет.</div>'}</details>
+ <details class="card v34-detail"><summary>Баланс нагрузки и перерыв</summary>${MUSCLES.filter(g=>sets30[g]||lastStrength[g]).map(g=>{const last=lastStrength[g],days=last?Math.max(0,Math.floor((new Date(localISO()+'T12:00:00')-new Date(last+'T12:00:00'))/86400000)):null;return `<div class="listitem row"><span>${g}</span><span class="small muted">${sets7[g]||0} / 7д · ${sets30[g]||0} / 30д · ${last?fmtDate(last):'нет записи'}</span></div>`}).join('')||'<div class="muted small">Нет данных.</div>'}<div class="small muted">Это сводка журнала, а не медицинская оценка восстановления.</div></details>
+ <details class="card v34-detail"><summary>Контроль качества данных (${warnings.length})</summary>${warnings.length?warnings.map(x=>`<div class="listitem small status-warn">${safe(x)}</div>`).join(''):'<div class="small status-good">Подозрительных значений не найдено.</div>'}<div class="small muted">Предупреждения ничего не исправляют автоматически.</div></details>
+ <details class="card v34-detail"><summary>Сигналы высокой недавней нагрузки (${recovery.length})</summary>${recovery.length?recovery.map(x=>`<div class="listitem small status-warn">${safe(x)}</div>`).join(''):'<div class="small muted">Нет явных сигналов по текущему журналу.</div>'}<div class="small muted">Эвристика по объёму и датам, не физиологический показатель.</div></details>
+ </div>`;
+}
+stats=v34Stats;
+function v34BindAnalytics(){
+ const exercise=$('#analyticsExercise'),metric=$('#analyticsMetric');
+ if(exercise){exercise.addEventListener('change',v34DrawAnalytics);if(metric)metric.addEventListener('change',v34DrawAnalytics);v34DrawAnalytics()}
+}
+const _v33Bind=bind;
+bind=function(){_v33Bind();v34BindAnalytics()};
+const _v34Home=home;
+home=function(){return _v34Home().replaceAll('версия 3.3.0','версия '+IRONLOG_VERSION).replaceAll('SYS.V3.3','SYS.V3.4')};
