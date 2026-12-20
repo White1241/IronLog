@@ -38,3 +38,26 @@ input,select,textarea{background:#08110a;border-color:#345536;border-radius:4px;
  .body-model-single{max-width:320px}
  .body-model-single .body-view{max-height:390px}
 }
+
+/* 3.2 visual system: match the approved navy + lime IronLog mark. */
+:root{--pip:#a3e635;--pip2:#d4ff9b;--pipdim:#63853d;--pipbg:#0b1020;--pipline:#2b3850;--pipmuted:#9aa9bf}
+body{background:radial-gradient(ellipse at 50% -20%,#17243b 0,#0b1020 52%,#080d19 100%);color:#f4f7fb}
+header{background:#0b1020ed;border-color:#2b3850}header h1{color:#a3e635}header small{color:#9aa9bf}
+.card,.exercise{background:linear-gradient(145deg,#172238,#111a2b);border:1px solid #2b3850;border-radius:16px;box-shadow:inset 0 0 18px #9df45a08}
+.metric,.readout{background:#151f32;border-color:#33435e}.metric .big,.readout strong{color:#d4ff9b}
+.section{color:#a3e635;border-color:#2b3850}
+button,.btn{background:#a3e635;color:#14200c;border-radius:10px}button.secondary{background:#1c2940;color:#e5edf8;border:1px solid #34445f}button.ghost{color:#9aa9bf;border-color:#34445f}button.danger{background:#4b2531;color:#ffd2dc;border:1px solid #8a4056}
+nav{background:#111a2b;border-color:#2b3850}nav button{color:#9aa9bf}nav button.active{color:#a3e635}
+input,select,textarea{background:#0b1323;border-color:#34445f;color:#f4f7fb}label{color:#9aa9bf}
+.pill{background:#29364d;color:#dbe7f5;border:1px solid #53627a;border-radius:20px}.progress{background:#28344a}.progress i{background:#a3e635}
+.rest-dock{background:#1c2940f5;border:1px solid #53627a;border-radius:16px}.rest-dock .timer{color:#a3e635}
+.hint{background:#2c281b;border-left-color:#fbbf24;color:#fce7a4;border-radius:8px}
+.athlete-shell{border-color:#456b3d;background:linear-gradient(135deg,#17243b,#0d1526);border-radius:16px}.terminal-kicker,.readout small,.readout em{color:#9aa9bf}.terminal-title{color:#d4ff9b}.terminal-strip{border-color:#34445f;color:#9aa9bf}.terminal-strip b{color:#d4ff9b}
+.silhouette{filter:drop-shadow(0 0 10px #a3e63535)}
+/* Large hit target; the visible check glyph itself stays compact. */
+.set input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:44px!important;height:44px!important;min-width:44px;min-height:44px;margin:0 auto;border:0!important;border-radius:8px;background:transparent!important;background-image:none!important;display:block;cursor:pointer;touch-action:manipulation;position:relative;transform:none!important}
+.set input[type="checkbox"]::after{content:"";position:absolute;inset:12px;border:1.5px solid #71819a;border-radius:4px;background:#0b1323}
+.set input[type="checkbox"]:checked::after{inset:14px;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5 6.2 12 14 3.5' fill='none' stroke='%23a3e635' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+.set>.row{min-width:48px;min-height:48px;justify-content:center;gap:4px!important}
+.body-model-single{background:radial-gradient(ellipse at 50% 30%,#24344d 0%,#151f32 70%);border-color:#34445f}
+.app-version{border-color:#2b3850;color:#9aa9bf}.app-version span{color:#a3e635}

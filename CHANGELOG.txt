@@ -27,3 +27,16 @@ Safety notes:
 - Галочки выполненных подходов увеличены до 44×44 px для удобного нажатия на Android.
 - На главной странице добавлена заметная версия приложения 3.1.0 и номер сборки.
 - Версия кеша Service Worker обновлена до v7, чтобы браузер загрузил новые файлы.
+
+IRONLOG ATHLETE SYSTEM v3.2.0 — 20.12.2026
+- Added autosaved active workout draft with localStorage + IndexedDB recovery mirror.
+- Added resume/continue-later/discard recovery prompt after app restart; added pagehide, visibilitychange and beforeunload safeguards.
+- Replaced decrementing interval timer with an absolute end timestamp; fixed +30 seconds, pause/resume and background-tab drift.
+- Added stable workout IDs, report preview before copying, report-to-selected-record binding and historical workout editing.
+- Added 2026-12-19 user-confirmed session once only (29 sets; 10,715 kg×reps), retaining per-set comments, machine notes and session feeling.
+- Rebuilt front body model with separate arm, forearm, thigh and calf dimensions, body-fat softness and skeletal-muscle scaling.
+- Reduced visible completed-set check glyph while preserving a 44×44 px touch target.
+- Retained approved navy/lime dumbbell app mark and aligned app theme; bumped version to 3.2.0 and Service Worker cache to v8.
+- Added duplicate-finish guard and stable report preview/edit actions.
+- Prevented starting/importing a new workout over an existing active draft; added explicit cancel-workout action.
+- Reports now show only the maximum estimated 1RM per session, exclude Pec Deck/Reverse Fly and filter warm-up weights below 70% of that exercise's session maximum.
