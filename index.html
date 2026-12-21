@@ -45,10 +45,16 @@ textarea{width:100%;background:#0b1323;border:1px solid var(--line);border-radiu
 .modal-backdrop{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .modal-card{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px #000b}
 .modal-card h2{font-size:19px;margin:4px 0 10px}.modal-card .exercise{margin:8px 0}
+
+body[data-theme] header,body[data-theme] nav{background:var(--panel);border-color:var(--line)}
+body[data-theme] .rest-dock{background:var(--panel);border-color:var(--line)}
+body[data-theme] .exercise,body[data-theme] canvas{background:var(--panel2);border-color:var(--line)}
+body[data-theme] .pill{background:var(--panel2);color:var(--text)}
+body[data-theme="light"] button{color:#fff}
 </style>
 </head>
 <body>
-<header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>ATHLETE SYSTEM // TRAINING LOG</small></div><span class="pill" id="today"></span></div></header>
+<header><div class="row"><div><h1>IRONLOG <span style="color:var(--accent)">●</span></h1><small>ATHLETE SYSTEM // TRAINING LOG · BUILD 4.0.0 · OFFLINE INTELLIGENCE</small></div><span class="pill" id="today"></span></div></header>
 <main id="app"></main>
 <div id="restDock" class="rest-dock hidden">
   <div class="row">
@@ -73,5 +79,6 @@ textarea{width:100%;background:#0b1323;border:1px solid var(--line);border-radiu
 <script src="ironlog-v32.js"></script>
 <script src="photo-history.js"></script>
 <script src="strength-engine.js"></script>
+<script src="intelligence-4.js"></script>
 <script>render();</script>
 </body></html>

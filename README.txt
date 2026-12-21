@@ -1,3 +1,30 @@
+IRONLOG 4.0.0 — AUTONOMOUS OFFLINE INTELLIGENCE
+================================================
+
+IronLog 4.0 adds an on-device analytical layer. The app does not connect to ChatGPT and does not require an internet connection for its calculations.
+
+ANALYTICS INCLUDED
+- Same-exercise estimated 1RM: mean of Epley and Brzycki, restricted to 1–10 effective repetitions. RIR is only used when explicitly recorded.
+- Squat proxy: only a clearly named 45-degree leg press 10RM can activate the Willardson & Bressel (2004) regression to parallel-squat 10RM. The app then estimates a squat 1RM from that predicted 10RM. This is a low-confidence proxy, not a direct measurement.
+- Deadlift: no automatic conversion from Romanian deadlift, hip thrust, back extension or leg curl to conventional deadlift. These remain same-exercise strength indicators only.
+- Exercise taxonomy, primary/secondary muscle metadata, muscle-group-first selection, substitution suggestions, local trends, workload summaries and data-quality checks.
+- Activity category (ЛФК / ОФП / Зарядка) is separated from strength work and excluded from strength tonnage.
+- Six local themes are available in the athlete profile.
+
+RESEARCH SCOPE
+Willardson JM, Bressel E. Predicting a 10 repetition maximum for the free weight parallel squat using the 45 degrees angled leg press. J Strength Cond Res. 2004;18(3):567-571. PMID: 15320657.
+The study tested 60 men. The regression equations explain only a portion of squat-strength variance; subgroup estimates are not a confidence interval and should not be treated as a guaranteed conversion.
+
+DATA PRESERVATION
+Install/replace the app files in place in the same browser origin to preserve localStorage and IndexedDB data. Do not clear browser site data when upgrading. Export a JSON backup before updating. This ZIP contains app source and built-in presets, not private workout data stored on the user's device.
+
+BUILD
+Visible app build: 4.0.0
+Offline service-worker cache: ironlog-athlete-v14
+
+
+PREVIOUS RELEASE NOTES
+======================
 IRONLOG ATHLETE SYSTEM — Android-friendly тренировочный дневник (PWA)
 Текущая версия: 3.7.0 · сборка 2026.12.21-r2
 

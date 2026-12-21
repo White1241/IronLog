@@ -97,3 +97,28 @@ input,select,textarea{background:#0b1323;border-color:#34445f;color:#f4f7fb}labe
 .photo-lightbox-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:46px;height:46px;border-radius:50%;font-size:30px;line-height:1;background:#202b3d;color:#fff;border:1px solid #71819a;z-index:2}
 .photo-lightbox-caption{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;text-align:center;color:#fff;font-size:13px}
 #photoDate,#v32EditDate{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+
+
+/* IronLog 4.0 theme presets */
+body{background:var(--bg);color:var(--text)}
+.card,.exercise,.modal-card,.rest-dock{background:var(--panel);border-color:var(--line);color:var(--text)}
+input,select,textarea,canvas{background:var(--panel2);border-color:var(--line);color:var(--text)}
+button{background:var(--accent);color:#07100b}
+button.secondary,.pill{background:var(--panel2);border-color:var(--line);color:var(--text)}
+button.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.section,.terminal-title,.terminal-kicker,.readout strong{color:var(--accent)}
+.progress i,.bar-track i{background:var(--accent)}
+.ai-note{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:10px;margin:8px 0;background:var(--panel2)}
+.ai-note.check{border-left-color:#e4a34a}.ai-note.good{border-left-color:#4abf85}
+body[data-theme="pink"] .athlete-shell,body[data-theme="violet"] .athlete-shell,
+body[data-theme="amber"] .athlete-shell,body[data-theme="midnight"] .athlete-shell,
+body[data-theme="light"] .athlete-shell{background:var(--panel);border-color:var(--line);color:var(--text)}
+body[data-theme="pink"] .readout,body[data-theme="violet"] .readout,
+body[data-theme="amber"] .readout,body[data-theme="midnight"] .readout,
+body[data-theme="light"] .readout{background:var(--panel2);border-color:var(--line)}
+body[data-theme="pink"] .terminal-strip,body[data-theme="violet"] .terminal-strip,
+body[data-theme="amber"] .terminal-strip,body[data-theme="midnight"] .terminal-strip,
+body[data-theme="light"] .terminal-strip{border-color:var(--line);color:var(--muted)}
+body[data-theme="light"] button{color:#fff}
+body[data-theme="light"] .status-good{color:#18794e}
+body[data-theme="light"] .status-warn{color:#9a5b00}

@@ -1,3 +1,26 @@
+IRONLOG 4.0.0 — AUTONOMOUS OFFLINE INTELLIGENCE
+================================================
+- Added local deterministic analytics engine; no ChatGPT connection or network calls required.
+- Added Epley + Brzycki same-exercise e1RM estimate with explicit RIR handling and a strict 1–10 effective-rep range.
+- Added a constrained 45-degree leg-press 10RM -> parallel-squat estimate based on Willardson & Bressel (2004), PMID 15320657. Shows low confidence and research limitations.
+- Added a dedicated 45-degree leg press source exercise and optional "Оценка силовой базы" template.
+- Kept deadlift conversion from Romanian deadlift / hip thrust / back extension disabled because no validated universal conversion is available.
+- Added ordered exercise taxonomy; fixes "Разгибание ног в тренажёре" incorrectly classified as triceps.
+- Added muscle-group-first exercise selection, search, and predefined substitution candidates with notes about non-equivalence.
+- Added six per-athlete themes: Pip-Boy, Midnight Blue, Pink, Violet, Amber, Light.
+- Added local trend checks, weekly/monthly muscle-set summaries, basic data-quality warnings and self-tests.
+- Added separate ЛФК / ОФП / Зарядка exercise category; activity sets are excluded from strength tonnage and shown separately.
+- Added analytics manifest and derived intelligence summary to JSON export and full athlete report.
+- Updated service worker cache and visible build label to 4.0.0.
+- Existing history, timer, photos, templates, local database keys and JSON import/export remain in the base app.
+
+Important limits:
+- This is an offline rule-based analytics engine, not a generative language model.
+- Estimates and trends are not medical diagnoses or verified maximum tests.
+- Squat proxy is limited to the exact 45-degree leg press 10RM context; the study involved 60 men and explained only part of squat-strength variance.
+- No universal deadlift proxy is supplied.
+- Personal workout templates saved only in device localStorage are not included in this ZIP; they are retained by the app during an in-place upgrade.
+
 IronLog 3.7.0 — 21.12.2026
 
 - Добавлен отдельный модуль силовой аналитики strength-engine.js.
