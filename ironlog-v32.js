@@ -1,4 +1,4 @@
-/* IronLog Athlete System 3.6.0 — date format and photo history improvements. */
+/* IronLog Athlete System 3.7.0 — strength profile and timer audio improvements. */
 const IRONLOG_V32_MIGRATION='1';
 const IRONLOG_DRAFT_KEY='ironlog_active_workout_backup_v32';
 const IRONLOG_DRAFT_DB='ironlog_recovery_v32';
@@ -73,8 +73,8 @@ render=function(){_v31Render();v32TimerPaint();};
 setTimeout(()=>{v32OfferRecovery().catch(e=>console.warn('Recovery check failed',e))},0);
 
 /* IronLog 3.3.0 — anatomical front model, RIR-complete reports, activity-only exercise accounting. */
-const IRONLOG_VERSION='3.6.0';
-const IRONLOG_BUILD='2026.12.21-r1';
+const IRONLOG_VERSION='3.7.0';
+const IRONLOG_BUILD='2026.12.21-r2';
 function v33ActivityOnly(name,meta={}){
  const n=String(name||'').toLocaleLowerCase('ru');
  if(meta.trainingCategory==='activity'||meta.activityOnly===true)return true;
