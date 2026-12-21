@@ -82,3 +82,18 @@ input,select,textarea{background:#0b1323;border-color:#34445f;color:#f4f7fb}labe
 /* Retire the synthetic SVG athlete illustration; historical measurements remain untouched. */
 .athlete-layout{grid-template-columns:1fr 1fr!important}.athlete-layout>div:nth-child(2){display:none!important}.body-model-single,.silhouette{display:none!important}
 @media(max-width:390px){.photo-grid{grid-template-columns:1fr 1fr}.photo-compare-grid img{height:220px}.photo-item-actions button{font-size:10px;padding:7px 6px}}
+
+/* IronLog 3.6.0: manual photo measurements and immersive viewer */
+.photo-measure-choice{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1728}
+.photo-check-label{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.photo-check-label input{width:20px;height:20px;accent-color:var(--accent)}
+.photo-measure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.photo-measure-grid input{min-width:0}
+.photo-thumb{cursor:zoom-in}
+.photo-thumb img{cursor:zoom-in}
+.photo-compare-grid img{cursor:zoom-in}
+.photo-lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:24px 12px 54px;touch-action:manipulation}
+.photo-lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.photo-lightbox-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:46px;height:46px;border-radius:50%;font-size:30px;line-height:1;background:#202b3d;color:#fff;border:1px solid #71819a;z-index:2}
+.photo-lightbox-caption{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;text-align:center;color:#fff;font-size:13px}
+#photoDate,#v32EditDate{font-variant-numeric:tabular-nums;letter-spacing:.5px}

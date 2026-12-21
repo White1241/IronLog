@@ -1,4 +1,4 @@
-const CACHE='ironlog-athlete-v11';
+const CACHE='ironlog-athlete-v12';
 const ASSETS=['./','./index.html','./app.js','./athlete.js','./ironlog-v32.js','./photo-history.js','./athlete.css','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
