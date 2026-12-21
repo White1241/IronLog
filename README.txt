@@ -1,11 +1,12 @@
 IRONLOG ATHLETE SYSTEM — Android-friendly тренировочный дневник (PWA)
+Текущая версия: 3.5.0 · сборка 2026.12.20-r4
 
 Что это:
 - Устанавливаемое веб-приложение для Android Chrome.
 - Работает офлайн после первого открытия.
-- Хранит данные локально на устройстве (localStorage).
+- Хранит данные локально на устройстве: профиль и тренировки в localStorage, фотографии в IndexedDB.
 - Экспорт и импорт резервной копии JSON.
-- Pip-Boy-inspired панель Athlete Status.
+- Pip-Boy-inspired панель Athlete Status; вместо синтетической модели тела — фотоистория.
 - Расчётный 1ПМ по Эпли и история оценок по упражнениям.
 - Личные рекорды, тоннаж и тренировочный объём по мышечным группам.
 - Календарь занятий, цели, история замеров и сравнение дат.
@@ -96,3 +97,19 @@ IRONLOG 3.3.0
 - Каталог упражнений убран из статистики: он не является аналитическим показателем. Сами упражнения доступны в выборе графика.
 - История, замеры, цели, тренировки, шаблоны, localStorage ironlog_db и JSON-формат не мигрируют и не очищаются. Изменения касаются только представления аналитики.
 - Версия приложения 3.4.0, сборка 2026.12.20-r3; кеш Service Worker обновлён до v10.
+
+Обновление v3.5.0 (20.12.2026)
+- Старая синтетическая модель тела больше не отображается на главной и в профиле. История замеров и данные состава тела сохранены.
+- Фотографии доступны в отдельной вкладке «Фото»: галерея, камера, ракурс, дата, замеры, заметка, хронология и сравнение одинаковых ракурсов.
+- Фотофайлы хранятся локально в IndexedDB, не отправляются в сеть и не включаются в JSON автоматически. Отдельный снимок можно экспортировать вручную.
+- PWA cache обновлён до v11.
+
+PHOTO HISTORY (v3.5.0)
+- Open the new «Фото» tab.
+- Add a picture from the gallery or use the phone camera.
+- Select a date and angle (front / side / back), then save the photo report.
+- A snapshot of the current profile measurements and your note is saved with each photo.
+- Compare two reports only when they use the same angle.
+- Use «Экспорт фото» on an entry to save that image outside the app.
+- Photo files are stored locally in the browser's IndexedDB. They are not uploaded or automatically included in JSON backups. Export photos individually when you choose.
+- Clearing browser/site data can erase local photos. Keep separate exports of images you want to preserve.

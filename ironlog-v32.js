@@ -73,8 +73,8 @@ render=function(){_v31Render();v32TimerPaint();};
 setTimeout(()=>{v32OfferRecovery().catch(e=>console.warn('Recovery check failed',e))},0);
 
 /* IronLog 3.3.0 — anatomical front model, RIR-complete reports, activity-only exercise accounting. */
-const IRONLOG_VERSION='3.4.0';
-const IRONLOG_BUILD='2026.12.20-r3';
+const IRONLOG_VERSION='3.5.0';
+const IRONLOG_BUILD='2026.12.20-r4';
 function v33ActivityOnly(name,meta={}){
  const n=String(name||'').toLocaleLowerCase('ru');
  if(meta.trainingCategory==='activity'||meta.activityOnly===true)return true;
