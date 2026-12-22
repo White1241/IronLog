@@ -1,0 +1,207 @@
+IRONLOG 4.0.0 — AUTONOMOUS OFFLINE INTELLIGENCE
+================================================
+- Added local deterministic analytics engine; no ChatGPT connection or network calls required.
+- Added Epley + Brzycki same-exercise e1RM estimate with explicit RIR handling and a strict 1–10 effective-rep range.
+- Added a constrained 45-degree leg-press 10RM -> parallel-squat estimate based on Willardson & Bressel (2004), PMID 15320657. Shows low confidence and research limitations.
+- Added a dedicated 45-degree leg press source exercise and optional "Оценка силовой базы" template.
+- Kept deadlift conversion from Romanian deadlift / hip thrust / back extension disabled because no validated universal conversion is available.
+- Added ordered exercise taxonomy; fixes "Разгибание ног в тренажёре" incorrectly classified as triceps.
+- Added muscle-group-first exercise selection, search, and predefined substitution candidates with notes about non-equivalence.
+- Added six per-athlete themes: Pip-Boy, Midnight Blue, Pink, Violet, Amber, Light.
+- Added local trend checks, weekly/monthly muscle-set summaries, basic data-quality warnings and self-tests.
+- Added separate ЛФК / ОФП / Зарядка exercise category; activity sets are excluded from strength tonnage and shown separately.
+- Added analytics manifest and derived intelligence summary to JSON export and full athlete report.
+- Updated service worker cache and visible build label to 4.0.0.
+- Existing history, timer, photos, templates, local database keys and JSON import/export remain in the base app.
+
+Important limits:
+- This is an offline rule-based analytics engine, not a generative language model.
+- Estimates and trends are not medical diagnoses or verified maximum tests.
+- Squat proxy is limited to the exact 45-degree leg press 10RM context; the study involved 60 men and explained only part of squat-strength variance.
+- No universal deadlift proxy is supplied.
+- Personal workout templates saved only in device localStorage are not included in this ZIP; they are retained by the app during an in-place upgrade.
+
+IronLog 3.7.0 — 21.12.2026
+
+- Добавлен отдельный модуль силовой аналитики strength-engine.js.
+- Личные рекорды стандартизированы: максимальный рабочий вес, лучший подход с обязательной связкой вес × повторения, максимум повторений с указанным весом, лучший объём одного подхода и дата.
+- Убрана оценка 1ПМ на уровне каждой отдельной тренировки: порядок упражнений и накопленная усталость делают такой показатель некорректным для сравнения.
+- Расчётный 1ПМ оставлен только для базовых движений и выбранных многосуставных аналогов; формула усредняет Epley и Brzycki при 1–10 эффективных повторениях. RIR учитывается только если он явно сохранён.
+- Добавлена скрытая версионируемая библиотека соответствий и формул. Для прогноза приседания применяется опубликованное уравнение только при явно указанном жиме ногами 45° и подходе 10 повторений до отказа; обычный Leg Press без угла не подменяется этим уравнением.
+- Прогноз становой не выдаётся без валидированной модели; румынская тяга, hip thrust, гиперэкстензия и сгибание ног отмечаются только как вспомогательные источники.
+- Новый звуковой сценарий таймера: короткие сигналы на 00:05, 00:04, 00:03, 00:02, 00:01 и один длинный на 00:00; добавлена настройка включения/выключения.
+- Звуковое состояние сохраняется вместе с черновиком таймера; пауза, продолжение, +30 секунд и сброс учитывают цикл сигналов.
+- Обновлён Service Worker cache до v13.
+- Все прежние данные и структура базы ironlog_db сохранены; миграция пользовательской истории не требуется.
+
+IRONLOG ATHLETE SYSTEM v3 — CHANGELOG
+
+Source baseline: the latest user-provided IronLog app.js, athlete.js, athlete.css, index.html, PWA manifest, icons and service worker.
+
+Implemented in v3:
+- Versioned localStorage migration with a complete pre-migration snapshot before writes; migrates the active athlete and all registered athlete stores; migration is idempotent.
+- Canonical exercise aliases and catalog deduplication, including Pulldown; muscle-group corrections for incline barbell bench press, dips and seated alternating dumbbell curls.
+- One-time correction of the 2026-11-21 Scott bench EZ-bar values by subtracting 10 kg; source date, reps and workout history retained.
+- Body-composition profile fields for body-fat %, skeletal muscle mass, fat mass and lean body mass; 3-view symmetric proportional model (front/side/back) responds to fat and muscle inputs and circumference measurements.
+- Bodyweight exercise volume uses current body mass plus any added load for pull-ups and dips while retaining the logged external-load field.
+- Workout completion records subjective session feeling; per-set comments are captured in the workout UI and retained in reports.
+- AI text import preserves pause/tempo notes on set lines where detected.
+- Full Markdown athlete report includes measurements, training history, per-set notes, session feeling, strength estimates, records, goals, muscle workload and templates; empty profile fields are omitted.
+- Estimated 1RM excludes Pec Deck, Reverse Fly and sets above 10 reps.
+- Data-quality warnings, simple recent-load/recovery heuristics, and non-destructive anomaly alerts.
+- Added migration restore control and updated PWA cache to v6.
+
+Safety notes:
+- Body visualizations and recovery indicators are estimates, not medical measurements or diagnoses.
+- Bodyweight volume for historical sessions uses the current recorded body mass when no dated body-mass snapshot is associated with that session.
+- Migration creates a full localStorage snapshot before changing data. Keep a separate JSON export as an additional backup.
+
+
+Обновление v3.1.0 (19.12.2026):
+- В профиле и на главной используется одна увеличенная фронтальная модель тела; боковая и задняя проекции убраны.
+- Модель стала детальнее: симметричные группы мышц, грудные мышцы, плечи, руки, пресс, косые мышцы, квадрицепсы и голени; форма масштабируется по росту, окружностям, проценту жира и скелетной мышечной массе.
+- Галочки выполненных подходов увеличены до 44×44 px для удобного нажатия на Android.
+- На главной странице добавлена заметная версия приложения 3.1.0 и номер сборки.
+- Версия кеша Service Worker обновлена до v7, чтобы браузер загрузил новые файлы.
+
+IRONLOG ATHLETE SYSTEM v3.2.0 — 20.12.2026
+- Added autosaved active workout draft with localStorage + IndexedDB recovery mirror.
+- Added resume/continue-later/discard recovery prompt after app restart; added pagehide, visibilitychange and beforeunload safeguards.
+- Replaced decrementing interval timer with an absolute end timestamp; fixed +30 seconds, pause/resume and background-tab drift.
+- Added stable workout IDs, report preview before copying, report-to-selected-record binding and historical workout editing.
+- Added 2026-12-19 user-confirmed session once only (29 sets; 10,715 kg×reps), retaining per-set comments, machine notes and session feeling.
+- Rebuilt front body model with separate arm, forearm, thigh and calf dimensions, body-fat softness and skeletal-muscle scaling.
+- Reduced visible completed-set check glyph while preserving a 44×44 px touch target.
+- Retained approved navy/lime dumbbell app mark and aligned app theme; bumped version to 3.2.0 and Service Worker cache to v8.
+- Added duplicate-finish guard and stable report preview/edit actions.
+- Prevented starting/importing a new workout over an existing active draft; added explicit cancel-workout action.
+- Reports now show only the maximum estimated 1RM per session, exclude Pec Deck/Reverse Fly and filter warm-up weights below 70% of that exercise's session maximum.
+
+
+IRONLOG ATHLETE SYSTEM v3.3.0 — 20.12.2026
+- Replaced the geometric silhouette with an original, softer anatomical-style front SVG; retains dynamic proportions from body-fat percentage, muscle mass and body measurements.
+- Added dedicated removal-button column for sets; cross icon visually compact and separated from the comment field, while retaining a large touch target.
+- Fixed per-set RIR reporting, including RIR 0; added RIR to full athlete export and history display.
+- Added activity-only classification for hyperextensions, ordinary pull-ups, push-ups, abs, planks and warm-up/charging movements; these remain in workout reports but are excluded from strength tonnage.
+- Added separate activity count (sets/reps) in session reports and weekly working-set counts by muscle group in analytics.
+- Bumped application version to 3.3.0 and Service Worker cache to v9.
+
+
+IRONLOG 3.4.0 — 20.12.2026
+- Simplified analytics overview: recent workouts, working sets and strength volume only.
+- Consolidated working-weight and estimated-1RM trends into one chart with a metric selector.
+- Moved PRs, muscle workload, training balance, data-quality warnings and recovery heuristics into collapsed detail sections.
+- Removed the exercise catalog dump from statistics; exercise selection remains available for the trend chart.
+- No database schema migration; workout history, measurements, goals, templates, localStorage key and JSON compatibility are preserved.
+- Service worker cache bumped to v10.
+
+Обновление v3.5.0 — Фотоистория:
+- Старая синтетическая SVG-модель тела убрана из главного экрана и профиля; прежние замеры и история не удаляются.
+- Добавлен отдельный раздел «Фотоистория» с выбором даты и ракурса (спереди, сбоку, сзади).
+- Добавлены отдельные действия для загрузки из галереи и съёмки камерой телефона.
+- Фотографии уменьшаются до разумного размера и хранятся в IndexedDB локально на устройстве; сетевой отправки фото нет.
+- Каждый фотоотчёт сохраняет снимок актуальных замеров и заметку.
+- Добавлена хронологическая лента, сравнение двух фото одного ракурса и экспорт отдельного фото по выбору пользователя.
+- Метаданные фотоистории включаются в полный текстовый паспорт атлета; сами фотографии не добавляются в JSON автоматически.
+- PWA cache обновлён для подключения нового photo-history.js.
+
+Ограничения проверки: синтаксис JavaScript и целостность ZIP проверяются локально. Работа камеры, квоты IndexedDB и интерфейс на реальном Android требуют отдельной проверки на устройстве.
+
+
+IronLog 3.6.0 — 21.12.2026
+- Единый числовой формат отображения дат: ДД.ММ.ГГГГ.
+- Редактирование даты тренировки принимает ДД.ММ.ГГГГ и сохраняет ISO-дату внутри базы.
+- Фотоотчёт больше не подставляет последние замеры автоматически. Замеры необязательны; можно заполнить вручную или явно скопировать выбранную запись истории замеров.
+- Добавлен полноэкранный просмотр фото по нажатию на миниатюру и фото в сравнении.
+- Удалены остаточные пользовательские блоки и подписи о модели тела/симметрии из главной страницы и профиля.
+- Локальные тренировки, профиль и история замеров не сбрасываются.
+
+IRONLOG 5.0.0 — UNIFIED ATHLETE + HOME TRAINING RELEASE
+=======================================================
+- Consolidated the next major update into one release rather than splitting home mode and intelligence into separate user-facing versions.
+- Added persistent per-athlete Home / Gym mode and editable home-equipment profile.
+- Home equipment profile reflects a fixed 35 kg assembled barbell, two 8 kg dumbbells, pull-up bar, push-up handles and mat.
+- Added home exercise catalogue and five offline home workout templates; exercises are filtered by available equipment.
+- Added RDL variants to the selectable home catalogue but did not auto-add them to default programs or claim medical suitability.
+- Removed the rejected synthetic body silhouette; photo history remains the body-progress feature.
+- Added direct and indirect workload by muscle subgroup, with 7/30-day views.
+- Added per-exercise historical metrics for working weight, best set volume, session volume, work sets and repetitions.
+- Added active-workout exercise replacement with exact-exercise history only; no invented load conversion across equipment.
+- Added skipped exercise metadata and a post-workout plan-completion summary.
+- Added conservative muscle-attention prompts from recorded direct workload; a queued suggestion adds at most two sets to the next plan. This is not a medical/recovery diagnosis.
+- Added progression prompts only when RIR ≥ 2 is explicitly recorded in all latest working sets and loads are comparable; no automatic load changes.
+- Added equal-length previous-period comparison to per-exercise metrics.
+- Added Cat Pink and Graphite themes, softened Light and Pip-Boy palettes.
+- Increased timer tone gain within a bounded gain envelope to reduce clipping risk.
+- Added a single visible version label 5.0.0 and updated offline cache to v15.
+- Extended full athlete report with home mode and equipment metadata.
+
+
+IRONLOG 5.1.0 — BUILD / QA REPORT
+=================================
+
+Source
+------
+IronLog_Athlete_System_v5_0.zip (17 files; 5.1.0 update applied in-place to source package).
+
+Implemented
+-----------
+- Removed the agreed duplicate statistics blocks: exercise strength charts, standalone best calculated indicators, and legacy workload/break table.
+- Added All / Gym / Home filter to the statistics overview.
+- Added bench press to the classic strength base with exercise-specific history only.
+- Added standing overhead / army press as a separate supplementary strength indicator, outside the powerlifting trio.
+- Rebuilt muscle mapping: one canonical group per muscle; direct and indirect working-set counts share one row and remain distinct.
+- Corrected leg extension vs triceps classification and narrow-grip push-up primary classification.
+- Indirect muscle workload is assigned per exercise, not by broad primary exercise group; removed the blanket 0.5 estimate from the new statistics display.
+- Completed historical working sets are counted; warm-ups, explicitly incomplete sets and skipped exercises are excluded. Legacy compact completed-history arrays remain compatible.
+- Home/gym filters use saved trainingMode; old records without mode use the home exercise catalogue as a conservative fallback.
+- Kept calendar and goals tabs; preserved the local database key, history, timer, photo history, templates and JSON import/export paths.
+- Added non-destructive 5.1.0 metadata migration snapshot; no workout-history rewrite.
+- Updated visible version and Service Worker cache v16.
+
+Checks
+-----
+- JavaScript syntax checks: PASS for app.js, athlete.js, ironlog-v32.js, photo-history.js, strength-engine.js, intelligence-4.js and ironlog-5.js.
+- Exercise classification unit cases: PASS (leg extension, bench press, narrow push-up, RDL, reverse-grip pull-up).
+- Set-accounting unit cases: PASS (completed set included; done=false, warm-up and skipped exercise excluded; legacy compact history supported).
+- Statistics mode unit cases: PASS (gym and home sessions separated; All includes both).
+- manifest.webmanifest JSON parse: PASS.
+- Service Worker asset list: PASS (all referenced local assets exist).
+- ZIP integrity: PASS after packaging.
+- No physical Android device test was performed; camera/IndexedDB quotas and PWA install behavior still require on-device confirmation.
+
+Important limits
+----------------
+- Offline intelligence remains deterministic rules/heuristics, not generative ChatGPT.
+- Indirect set counts are a transparent classification heuristic, not a validated physiological equivalence score.
+- A home movement is not treated as load-equivalent to a different gym machine or barbell lift.
+- Squat proxy remains limited to explicit 45-degree leg-press 10RM conditions; no generic deadlift conversion is introduced.
+- User-specific localStorage history and custom templates are not embedded in this ZIP. Export JSON before replacing the app files.
+- Reduced the visible completed-set checkbox to one quarter of its previous visual area while retaining the surrounding tap target.
+- Preserved per-exercise metric analysis and the exercise library in collapsed panels; neither was among the three blocks approved for deletion.
+
+
+IRONLOG 5.2.0 — STATISTICS REPAIR, PERIOD COMPARISON AND REPORT CENTER
+- Fixed Statistics tab render failure: 5.1.0 called an undefined progression-panel function, which threw while building the screen.
+- Reorganized Statistics into compact collapsible sections without deleting underlying analytics features.
+- Added equal-length period comparison (30/60/90/180 days): sessions, working sets, tonnage, and exercise-by-exercise average working weight with set counts. Average weights are never blended across different exercises.
+- Added monthly average working-weight chart per exercise with 1/3/6/12-month ranges; only completed working sets with recorded positive loads are included.
+- Added a unified Reports center in Profile with report type, period, preview, copy text, JSON export, and print-to-PDF workflow. Existing one-workout History report flow is unchanged.
+- Simplified Home summary metrics to avoid repeating all-time totals and muscle-count indicators already available elsewhere.
+- No workout history rewrite; no feature deletion intended.
+
+
+IRONLOG 5.3.0 — UNIFIED ANALYTICS CORE
+=====================================
+
+- Added `ironlog-core-53.js` as a shared normalization and analytics layer.
+- Unified completed working-set selection for legacy array records and object records. Historical records without a `done` flag remain included; explicitly incomplete sets, warm-ups, skipped exercises and activity-only entries are excluded from strength analytics.
+- Average working weight is calculated per valid weighted set, with the number of sets retained; bodyweight-only sets are not assigned an invented external load.
+- Workout volume and working-set totals now use the same normalized source. Bodyweight and per-hand home exercise handling are retained.
+- Exercise identity is deterministic for canonical exercise names; existing names and history are not rewritten.
+- Estimated 1RM remains limited to eligible exercises and uses the existing Epley/Brzycki estimate engine.
+- Added core self-tests for legacy records, incomplete sets, warm-ups, set-weighted averages and deterministic exercise IDs.
+- Added a versioned pre-migration snapshot key for 5.3.0. No workout history, templates or photo records are deleted or bulk-rewritten.
+- Updated app version to 5.3.0 and Service Worker cache to v18.
+
+Compatibility note: install the new files under the same HTTPS origin. Do not clear browser site data. Export a JSON backup before updating.
