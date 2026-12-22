@@ -115,3 +115,23 @@ IronLog 3.6.0 — 21.12.2026
 - Добавлен полноэкранный просмотр фото по нажатию на миниатюру и фото в сравнении.
 - Удалены остаточные пользовательские блоки и подписи о модели тела/симметрии из главной страницы и профиля.
 - Локальные тренировки, профиль и история замеров не сбрасываются.
+
+IRONLOG 5.0.0 — UNIFIED ATHLETE + HOME TRAINING RELEASE
+=======================================================
+- Consolidated the next major update into one release rather than splitting home mode and intelligence into separate user-facing versions.
+- Added persistent per-athlete Home / Gym mode and editable home-equipment profile.
+- Home equipment profile reflects a fixed 35 kg assembled barbell, two 8 kg dumbbells, pull-up bar, push-up handles and mat.
+- Added home exercise catalogue and five offline home workout templates; exercises are filtered by available equipment.
+- Added RDL variants to the selectable home catalogue but did not auto-add them to default programs or claim medical suitability.
+- Removed the rejected synthetic body silhouette; photo history remains the body-progress feature.
+- Added direct and indirect workload by muscle subgroup, with 7/30-day views.
+- Added per-exercise historical metrics for working weight, best set volume, session volume, work sets and repetitions.
+- Added active-workout exercise replacement with exact-exercise history only; no invented load conversion across equipment.
+- Added skipped exercise metadata and a post-workout plan-completion summary.
+- Added conservative muscle-attention prompts from recorded direct workload; a queued suggestion adds at most two sets to the next plan. This is not a medical/recovery diagnosis.
+- Added progression prompts only when RIR ≥ 2 is explicitly recorded in all latest working sets and loads are comparable; no automatic load changes.
+- Added equal-length previous-period comparison to per-exercise metrics.
+- Added Cat Pink and Graphite themes, softened Light and Pip-Boy palettes.
+- Increased timer tone gain within a bounded gain envelope to reduce clipping risk.
+- Added a single visible version label 5.0.0 and updated offline cache to v15.
+- Extended full athlete report with home mode and equipment metadata.

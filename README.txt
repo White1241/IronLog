@@ -1,27 +1,58 @@
-IRONLOG 4.0.0 — AUTONOMOUS OFFLINE INTELLIGENCE
-================================================
+IRONLOG 5.0.0 — UNIFIED ATHLETE + HOME TRAINING SYSTEM
+======================================================
 
-IronLog 4.0 adds an on-device analytical layer. The app does not connect to ChatGPT and does not require an internet connection for its calculations.
+IronLog 5.0 combines the offline analytical foundation with a unified home/gym training mode. The app works locally; it does not connect to ChatGPT and does not require network access for its calculations.
 
-ANALYTICS INCLUDED
+HOME TRAINING
+- Home equipment profile: pull-up bar, push-up handles, two 8 kg dumbbells, fixed 35 kg assembled barbell and mat.
+- Five home templates: full body, upper body, pull-up + push-up, barbell + dumbbells, short session.
+- Exercise catalogue is filtered by selected equipment. Romanian deadlift variants are selectable but are not automatically placed into a default plan.
+- Home and gym sessions share one athlete history; the app does not claim that loads on different machines or movements are equivalent.
+
+ANALYTICS AND COACHING
 - Same-exercise estimated 1RM: mean of Epley and Brzycki, restricted to 1–10 effective repetitions. RIR is only used when explicitly recorded.
-- Squat proxy: only a clearly named 45-degree leg press 10RM can activate the Willardson & Bressel (2004) regression to parallel-squat 10RM. The app then estimates a squat 1RM from that predicted 10RM. This is a low-confidence proxy, not a direct measurement.
-- Deadlift: no automatic conversion from Romanian deadlift, hip thrust, back extension or leg curl to conventional deadlift. These remain same-exercise strength indicators only.
-- Exercise taxonomy, primary/secondary muscle metadata, muscle-group-first selection, substitution suggestions, local trends, workload summaries and data-quality checks.
+- Squat proxy: only a clearly named 45-degree leg press 10RM can activate the Willardson & Bressel (2004) regression to parallel-squat 10RM. This is a low-confidence proxy, not a direct measurement.
+- No automatic conversion from Romanian deadlift, hip thrust, back extension or leg curl to conventional deadlift.
+- Direct and indirect muscle workload is shown separately by subgroup; indirect workload is a heuristic and is not treated as a full direct set.
+- Muscle-attention prompts can queue an exercise for the next plan (up to two sets). Dismissed/skipped suggestions are snoozed for 14 days and do not count as completed muscle work.
+- Progression prompts require explicitly recorded RIR ≥ 2 across the latest work sets and comparable load in the previous session. They are advisory; weights are never changed automatically.
+- Per-exercise metrics include working weight, best set volume, session volume, work sets, repetitions, averages, eligible estimated 1RM/intensity and density only when session duration is recorded. Period filters include 7/30/90/180/365 days and all time, with comparison to the previous equal period.
+- Exercise substitution preserves the set/repetition structure and only reuses history from the exact replacement exercise. It does not invent cross-machine load conversions; the original exercise can be restored during the active session.
+- Post-workout completion summary is calculated from completed vs planned working sets; warm-up-tagged sets are excluded.
+- Strength-base calibration session includes warm-up sets based on the same exercise history when available. Warm-ups are labelled separately and excluded from working-set records, e1RM and workout tonnage; the session does not require maximal or failure attempts.
+- Local attention prompts are based on recorded direct workload and are not a physiological recovery or medical diagnosis.
 - Activity category (ЛФК / ОФП / Зарядка) is separated from strength work and excluded from strength tonnage.
-- Six local themes are available in the athlete profile.
 
-RESEARCH SCOPE
+STRENGTH RESEARCH SCOPE
 Willardson JM, Bressel E. Predicting a 10 repetition maximum for the free weight parallel squat using the 45 degrees angled leg press. J Strength Cond Res. 2004;18(3):567-571. PMID: 15320657.
 The study tested 60 men. The regression equations explain only a portion of squat-strength variance; subgroup estimates are not a confidence interval and should not be treated as a guaranteed conversion.
 
 DATA PRESERVATION
-Install/replace the app files in place in the same browser origin to preserve localStorage and IndexedDB data. Do not clear browser site data when upgrading. Export a JSON backup before updating. This ZIP contains app source and built-in presets, not private workout data stored on the user's device.
+- The app retains the existing local database key ironlog_db, athlete profiles, workout history, templates, timer, photo history and JSON import/export paths.
+- The first 5.0 launch creates a local pre-migration snapshot before adding home-mode metadata. History and templates are not rewritten by this metadata migration.
+- Install/replace the app files in place in the same browser origin to preserve localStorage and IndexedDB data. Do not clear browser site data when upgrading. Export a JSON backup before updating.
+- Photos are stored separately in IndexedDB and are not automatically included in JSON backups.
+
+THEMES
+Pip-Boy, Midnight Blue, Pink, Cat Pink, Violet, Amber, Graphite and softened Light theme.
+
+INSTALL ON ANDROID
+1. Place the contents of the folder on HTTPS hosting.
+2. Open the published address in Chrome on Android.
+3. Chrome menu → Install app / Add to Home screen.
+4. After the first successful load, the app can work offline.
+
+LIMITS
+- This is a PWA, not an APK from Google Play.
+- Offline intelligence is deterministic rules/heuristics, not generative ChatGPT.
+- The 35 kg barbell is listed as fixed equipment; the app does not assume it is a safe starting load for every movement.
+- The app is not a medical rehabilitation tool. Doctor-provided lumbar guidance must be added only after the user supplies the source material.
+- Timer sounds work while the app process is active. Guaranteed alerts after Android force-closes the app are not implemented.
+- No physical Android device test has been completed for this build.
 
 BUILD
-Visible app build: 4.0.0
-Offline service-worker cache: ironlog-athlete-v14
-
+Visible app version: 5.0.0
+Offline service-worker cache: ironlog-athlete-v15
 
 PREVIOUS RELEASE NOTES
 ======================
@@ -54,7 +85,7 @@ IRONLOG ATHLETE SYSTEM — Android-friendly тренировочный днев�
 - Веса EZ-грифа на скамье Скотта показаны как добавочный вес, а не полный вес системы.
 
 Медицинская осторожность:
-Приложение не является медицинским устройством и не заменяет рекомендации врача. Учитывайте ограничения по L4-L5/L5-S1: не включены становая тяга, приседания со штангой, RDL, нагруженные наклоны, выпады и ролик для пресса. Leg Press — с контролем таза и без подкручивания в нижней точке. Не работать до отказа, не использовать рывки. При неврологических симптомах прекратить тренировку и получить медицинскую оценку.
+Приложение не является медицинским устройством и не заменяет рекомендации врача. Не используй приложение как источник лечебных назначений. Упражнения для поясницы и ограничения по нагрузке будут добавлены только после проверки предоставленных рекомендаций специалиста. При боли или необычных симптомах прекрати упражнение и обратись за медицинской оценкой.
 
 Обновление Athlete System v2:
 - Сохраняет существующий ключ localStorage ironlog_db и прежнюю структуру истории.
