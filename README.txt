@@ -1,4 +1,4 @@
-IRONLOG 5.0.0 — UNIFIED ATHLETE + HOME TRAINING SYSTEM
+IRONLOG 5.1.0 — STATISTICS REBUILD + MUSCLE CLASSIFICATION
 ======================================================
 
 IronLog 5.0 combines the offline analytical foundation with a unified home/gym training mode. The app works locally; it does not connect to ChatGPT and does not require network access for its calculations.
@@ -51,8 +51,8 @@ LIMITS
 - No physical Android device test has been completed for this build.
 
 BUILD
-Visible app version: 5.0.0
-Offline service-worker cache: ironlog-athlete-v15
+Visible app version: 5.1.0
+Offline service-worker cache: ironlog-athlete-v16
 
 PREVIOUS RELEASE NOTES
 ======================
@@ -188,3 +188,18 @@ PHOTO HISTORY (v3.5.0)
 - Прогноз приседа ограничен условиями опубликованного исследования по 45-градусному жиму ногами 10RM; универсального пересчёта становой из вспомогательных упражнений не заявляется.
 - Таймер подаёт короткие сигналы каждую секунду с 5 до 1 и длинный сигнал в ноль. Звук можно отключить в профиле.
 - Новая логика работает офлайн.
+
+
+IRONLOG 5.1.0 — STATISTICS REBUILD
+=================================
+- Removed the duplicate exercise-strength chart block, standalone calculated-best block and legacy workload/break table from the statistics overview.
+- Reordered the overview around a compact summary, classic strength base, personal records, muscle workload and concise progression prompts.
+- Added All / Gym / Home filters to the statistics overview; the selected filter is stored in the athlete profile.
+- Rebuilt muscle workload around one canonical owner group per muscle. Direct and indirect working sets appear in the same muscle row and remain separate counts; no blanket 0.5 coefficient is applied.
+- Exercise-specific mappings cover bench press, push-ups, shoulder press, rows, pull-ups, leg extension/curl, RDL, squat patterns, calves, arms and trunk exercises.
+- Corrected the broad 'extension' classifier so leg extensions are classified as quadriceps rather than triceps; narrow-grip push-ups are classified as triceps-primary.
+- Historical completed workout detail sets count only when not explicitly marked incomplete; warm-ups and skipped exercises are excluded. Legacy compact history arrays remain supported as completed history.
+- Added bench press to the classic strength base using only bench-press history; no chest-press substitution. Added standing overhead/army press as a separate additional indicator.
+- Home/gym tonnage and working-set totals are filtered by the workout's saved trainingMode; legacy workouts without mode use known home-catalogue exercise names as a fallback.
+- Preserved the calendar and goals as separate statistics tabs, existing workout history, templates, timer, photos, database key and JSON backup format.
+- Updated metadata migration to 5.1.0 with a pre-migration snapshot and no rewrite of workout history; Service Worker cache bumped to v16.

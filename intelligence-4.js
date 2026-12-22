@@ -1,6 +1,6 @@
 /* IronLog 4.0.0 — offline intelligence, exercise taxonomy, themes and quality controls.
    No network calls. All recommendations are deterministic and evidence-bounded. */
-const IRONLOG_APP_VERSION='5.0.0';
+const IRONLOG_APP_VERSION='5.1.0';
 const IRONLOG_ENGINE_VERSION='4.0.0';
 const IRONLOG_THEME_PRESETS={
  pipboy:{label:'Pip-Boy',accent:'#a8f05a',accent2:'#d4ff9b',bg:'#07100b',panel:'#101b12',panel2:'#17251a',line:'#29452b',text:'#d8f5ce',muted:'#91ad88'},
@@ -96,7 +96,7 @@ exGroup=function(ex){
 function ironlog40RepairExerciseGroups(){
  try{
   try{if(!localStorage.getItem('ironlog_4_taxonomy_backup')){
-   const snapshot={version:'5.0.0',createdAt:new Date().toISOString(),history:(db.history||[]).map(h=>({id:h.id||null,date:h.date,details:(h.details||[]).map(d=>({name:d.name,group:d.group}))})),custom:(db.custom||[]).map(x=>({name:x.name,group:x.group})),templates:(sharedExerciseTemplates||[]).map(x=>({name:x.name,group:x.group}))};
+   const snapshot={version:'5.1.0',createdAt:new Date().toISOString(),history:(db.history||[]).map(h=>({id:h.id||null,date:h.date,details:(h.details||[]).map(d=>({name:d.name,group:d.group}))})),custom:(db.custom||[]).map(x=>({name:x.name,group:x.group})),templates:(sharedExerciseTemplates||[]).map(x=>({name:x.name,group:x.group}))};
    localStorage.setItem('ironlog_4_taxonomy_backup',JSON.stringify(snapshot));
   }}catch(backupError){console.warn('IronLog taxonomy backup skipped; original training data remains unchanged',backupError)}
   (db.history||[]).forEach(h=>{
