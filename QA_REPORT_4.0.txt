@@ -1,0 +1,44 @@
+IRONLOG 4.0.0 — BUILD / QA REPORT
+=================================
+
+Source
+------
+IronLog_Athlete_System_v3_7.zip (13 files; extracted and updated in place).
+
+Implemented
+-----------
+- intelligence-4.js offline analytical layer.
+- Corrected exercise group taxonomy and historical/template group metadata.
+- Canonicalized exercise library display names (Pulldown alias resolves to canonical entry).
+- Added group-first exercise selection and substitution suggestions.
+- Added per-athlete themes: Pip-Boy, Midnight Blue, Pink, Violet, Amber, Light.
+- Added explicit 45-degree leg-press source exercise and calibration template.
+- Added Romanian deadlift and hip thrust as available exercises, without claiming a deadlift conversion.
+- Added local trends, activity/strength separation, basic quality checks and runtime self-tests.
+- Added intelligence manifest and results to report / JSON export.
+- Updated PWA version label and service-worker cache.
+
+Automated checks
+----------------
+- node --check on all JavaScript files: PASS.
+- Intelligence module boot in isolated JS harness: PASS.
+- Runtime algorithm self-tests: 10/10 PASS.
+- Exercise taxonomy cases (leg extension vs triceps extension, leg press, RDL, hyperextension, calves, glutes): PASS.
+- Trend-analysis harness with 4 sessions: PASS.
+- Activity classification harness: PASS.
+- Service-worker asset list: all listed assets exist.
+- manifest.webmanifest JSON parse: PASS.
+- ZIP integrity: checked at packaging.
+
+Not performed
+-------------
+- No physical Android device test was possible in this build environment.
+- Chromium headless UI launch timed out in the environment; this is not counted as a passing UI test.
+- User-specific localStorage templates and workout history were not available in the source ZIP. They remain on the device during an in-place update and must be checked with the user's own JSON backup if a full personal-template audit is required.
+
+Important limits
+----------------
+- This is a deterministic offline analytics/rules engine, not a generative language model.
+- The Willardson & Bressel squat estimate is limited to the study's 45-degree leg press 10RM setting and is low confidence.
+- The range between subgroup equations is not a statistical confidence interval.
+- No universal conversion from Romanian deadlift / hip thrust / back extension to conventional deadlift is provided.
