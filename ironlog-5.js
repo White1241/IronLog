@@ -1,8 +1,8 @@
-/* IronLog 5.2.0 — unified athlete, home/gym mode, canonical muscle statistics and coaching.
+/* IronLog 5.3.0 — unified analytics core, stable exercise identity and backward-compatible history normalization.
    Deterministic/offline only. No network calls, no fabricated cross-exercise load conversions. */
 (function(){
 'use strict';
-const V='5.2.0';
+const V='5.3.0';
 const HOME_EQUIPMENT=[
  {id:'pullup',label:'Турник'},
  {id:'pushup',label:'Опоры для отжиманий'},
@@ -157,10 +157,10 @@ const style=document.createElement('style');style.textContent=`
 const versionNode=document.querySelector('header small');if(versionNode)versionNode.textContent=`ATHLETE SYSTEM // TRAINING LOG · BUILD ${V} · OFFLINE INTELLIGENCE`;
 document.querySelectorAll('[data-v5-version-old]').forEach(x=>x.remove());
 // Non-destructive v5 metadata migration. Snapshot before first write; history and templates are not rewritten.
-try{if(localStorage.getItem('ironlog_app_version_5')!==V){if(!localStorage.getItem('ironlog_pre_migration_backup_v5_2')){const values={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ironlog_'))values[k]=localStorage.getItem(k)}localStorage.setItem('ironlog_pre_migration_backup_v5_2',JSON.stringify({createdAt:new Date().toISOString(),fromVersion:localStorage.getItem('ironlog_app_version_5')||'legacy',toVersion:V,values}))}db.profile??={};db.profile.trainingMode=db.profile.trainingMode==='home'?'home':'gym';db.profile.statsMode=['all','gym','home'].includes(db.profile.statsMode)?db.profile.statsMode:'all';db.profile.homeEquipment=Array.isArray(db.profile.homeEquipment)?db.profile.homeEquipment:HOME_EQUIPMENT.map(x=>x.id);db.ironlogAppVersion=V;save();localStorage.setItem('ironlog_app_version_5',V)}}catch(e){console.warn('IronLog v5.2 metadata migration was not completed; original data remains untouched.',e)}
+try{if(localStorage.getItem('ironlog_app_version_5')!==V){if(!localStorage.getItem('ironlog_pre_migration_backup_v5_3')){const values={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ironlog_'))values[k]=localStorage.getItem(k)}localStorage.setItem('ironlog_pre_migration_backup_v5_3',JSON.stringify({createdAt:new Date().toISOString(),fromVersion:localStorage.getItem('ironlog_app_version_5')||'legacy',toVersion:V,values}))}db.profile??={};db.profile.trainingMode=db.profile.trainingMode==='home'?'home':'gym';db.profile.statsMode=['all','gym','home'].includes(db.profile.statsMode)?db.profile.statsMode:'all';db.profile.homeEquipment=Array.isArray(db.profile.homeEquipment)?db.profile.homeEquipment:HOME_EQUIPMENT.map(x=>x.id);db.ironlogAppVersion=V;save();localStorage.setItem('ironlog_app_version_5',V)}}catch(e){console.warn('IronLog v5.3 metadata migration was not completed; original data remains untouched.',e)}
 
 // IronLog 5.2.0 statistics and report rebuild: canonical muscle ownership, completed-set accounting and mode filters.
-const IRONLOG_BUILD_VERSION='5.2.0';
+const IRONLOG_BUILD_VERSION='5.3.0';
 function ironlog5ModeOfWorkout(h){
  const explicit=h?.trainingMode||h?.mode||h?.details?.find(x=>x.trainingMode)?.trainingMode;
  if(explicit==='home'||explicit==='gym')return explicit;
@@ -384,6 +384,19 @@ const _ironlog5ProfileBeforeReports=profile;
 profile=function(){let html=_ironlog5ProfileBeforeReports();html=html.replace(/<button class="secondary" id="exportReport"[\s\S]*?<\/button>/,'');const reports=`<div class="section">Отчёты</div><div class="card"><div class="small muted">Выбери содержание и период. Перед экспортом можно проверить готовый документ.</div><label>Тип отчёта</label><select id="ironlogReportType"><option value="full">Полный отчёт спортсмена</option><option value="recent">Последние тренировки</option><option value="stats">Тренировочная статистика</option><option value="strength">Силовой профиль и рекорды</option><option value="muscles">Мышечная нагрузка и восстановление</option><option value="body">Физическое развитие и замеры</option><option value="mode">Дом / Зал</option><option value="plan">План и факт</option><option value="ai">Компактный отчёт для ИИ-тренера</option></select><label>Период</label><select id="ironlogReportPeriod"><option value="all">Всё время</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="180">Полгода</option><option value="365">Год</option></select><button id="ironlogReportPreview" style="width:100%;margin-top:10px">Предварительный просмотр отчёта</button></div>`;return html.replace('<div class="section">Данные и резервная копия</div>',reports+'<div class="section">Данные и резервная копия</div>')};
 const _ironlog5BindBeforeReports=bind;
 bind=function(){_ironlog5BindBeforeReports();$('#ironlogReportPreview')?.addEventListener('click',ironlog5ShowReportPreview);$('#v5AvgWeightPeriod')?.addEventListener('change',ironlog5DrawAverageWeightChart);$('#v5MetricExercise')?.addEventListener('change',ironlog5DrawAverageWeightChart);$('#v5ComparePeriod')?.addEventListener('change',e=>{const el=$('#v5CompareResult');if(el)el.innerHTML=ironlog5DrawPeriodCompare(Number(e.target.value),db.profile?.statsMode||'all')});if($('#v5MetricExercise')){ironlog5DrawMetric();ironlog5DrawAverageWeightChart()}};
+
+// 5.3 compatibility bridge. The core file loads immediately after this script;
+// adapters resolve it at call time, so the existing UI keeps its public surface.
+const _ironlog53LegacyCompletedSets=ironlog5CompletedHistorySets;
+ironlog5CompletedHistorySets=function(h,raw){return window.IRONLOG_CORE_53?window.IRONLOG_CORE_53.completedSets(h,raw):_ironlog53LegacyCompletedSets(h,raw)};
+const _ironlog53LegacyAveragePoints=ironlog5AverageWeightPoints;
+ironlog5AverageWeightPoints=function(name,months,filter='all'){return window.IRONLOG_CORE_53?window.IRONLOG_CORE_53.averageWeightPoints(name,db.history,months,filter):_ironlog53LegacyAveragePoints(name,months,filter)};
+const _ironlog53LegacyWorkoutCount=ironlog5WorkoutSetCount;
+ironlog5WorkoutSetCount=function(h){return window.IRONLOG_CORE_53?window.IRONLOG_CORE_53.rowsForWorkout(h,{strengthOnly:true}).length:_ironlog53LegacyWorkoutCount(h)};
+const _ironlog53LegacyWorkoutVolume=ironlog5WorkoutVolume;
+ironlog5WorkoutVolume=function(h){return window.IRONLOG_CORE_53?window.IRONLOG_CORE_53.workoutVolume(h):_ironlog53LegacyWorkoutVolume(h)};
+const _ironlog53LegacyReportRecords=ironlog5RecordsForHistory;
+ironlog5RecordsForHistory=function(history){if(!window.IRONLOG_CORE_53)return _ironlog53LegacyReportRecords(history);const rows=window.IRONLOG_CORE_53.metrics(history||[]),modesByName=new Map();rows.forEach(m=>{const set=modesByName.get(m.name)||new Set();set.add(m.mode);modesByName.set(m.name,set)});return rows.reduce((out,m)=>{const key=modesByName.get(m.name)?.size>1?`${m.name} · ${m.mode==='home'?'Дом':'Зал'}`:m.name;out[key]={maxWeight:m.maxWeight,maxReps:m.maxReps,bestVolume:m.bestSetVolume,workingSets:m.setCount,e1rm:m.bestE1RM};return out;},{});};
 
 // Expose pure helpers for the in-app QA panel and test harness.
 window.IRONLOG_5={version:V,statsRows:ironlog5StatsRows,canonicalMuscles:ironlog5CanonicalMuscles,homeEquipment:HOME_EQUIPMENT,homeExercises:HOME_EXERCISES,homePlans:HOME_PLANS,calibrationItems:IRONLOG_STRENGTH_CALIBRATION_ITEMS,calibrationExercise:ironlog5CalibrationExercise,muscleLoad:ironlog5MuscleLoad,needsAttention:ironlog5NeedsAttention,progressionSuggestions:ironlog5ProgressionSuggestions,metricResult:ironlog5MetricResult,averageWeightPoints:ironlog5AverageWeightPoints,periodCompare:ironlog5DrawPeriodCompare,reportData:ironlog5ReportData,reportText:ironlog5ReportText};

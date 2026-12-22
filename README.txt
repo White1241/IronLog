@@ -1,4 +1,4 @@
-IRONLOG 5.2.0 — ANALYTICS REPAIR + REPORT CENTER
+IRONLOG 5.3.0 — UNIFIED ANALYTICS CORE + REPORT CENTER
 ======================================================
 
 IronLog 5.2.0 combines the offline analytical foundation with a unified home/gym training mode. The app works locally; it does not connect to ChatGPT and does not require network access for its calculations.
@@ -50,9 +50,14 @@ LIMITS
 - Timer sounds work while the app process is active. Guaranteed alerts after Android force-closes the app are not implemented.
 - No physical Android device test has been completed for this build.
 
+5.3.0 CORE UPDATE
+- Shared completed-set normalization now drives workout totals, report records, exercise history and average working-weight points.
+- Legacy array history remains supported; old completed sets without an explicit completion flag are retained. Warm-ups and explicitly incomplete sets are excluded.
+- No bulk history rewrite; the app adds a versioned pre-migration snapshot before updating profile metadata.
+
 BUILD
-Visible app version: 5.2.0
-Offline service-worker cache: ironlog-athlete-v17
+Visible app version: 5.3.0
+Offline service-worker cache: ironlog-athlete-v18
 
 PREVIOUS RELEASE NOTES
 ======================
