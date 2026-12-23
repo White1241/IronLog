@@ -1,0 +1,55 @@
+IRONLOG 5.5.0 — BUILD / QA REPORT
+================================
+
+Source
+------
+Repository: White1241/IronLog
+Branch: main
+Source commit: d2387f38aceadd5a0b8468bd5d4687668ed36c95
+Source archive: IronLog_5.3.0_GitHub-main.zip
+Target: 5.5.0
+
+Changes
+-------
+- Added confirmation before removing an exercise from an active workout.
+- Added full saved-history editing for workout metadata, exercise metadata, sets, weights, reps, RIR and completion state.
+- Added insertion/removal of exercises and sets in saved workouts.
+- Added merging of exactly two selected history records; matching exercise names are combined and durations are summed.
+- Added saved plans to Profile: save from AI text, edit, start and delete.
+- Added local ideas/wishes notes with edit/delete and copy-all.
+- Improved timer audio envelope, repeated pulse and best-effort vibration.
+- Added rule-based detailed muscle workload estimates for 7/30/60 days.
+- Changed per-exercise metric periods to 7/30/60/180/360 days and all time.
+- Added ironlog-55.js, updated build metadata and Service Worker cache to v19.
+
+Automated checks
+----------------
+- JavaScript syntax checks: PASS for all application .js files.
+- Existing core test suite: PASS (12/12 assertions).
+- New 5.5.0 tests: PASS (6/6): legacy detail normalization; edited record compatibility; muscle mapping; saved plan reconstruction; merge behavior; active-exercise delete confirmation.
+- Combined test command: PASS.
+- manifest.webmanifest JSON parse: PASS.
+- Service Worker asset list existence: PASS.
+- ZIP integrity: PASS.
+
+Not claimed as passed
+--------------------
+- Chromium headless UI smoke test could not run because the available browser process failed during GPU initialization.
+- No physical Android device/touch test was performed.
+- Service Worker cache refresh and PWA installation still require verification on the user's device.
+
+Data safety
+-----------
+- Existing localStorage database key ironlog_db is retained.
+- Existing history is not bulk-rewritten at startup.
+- A new ironlog_pre_migration_backup_v5_5 snapshot key is used for the 5.5.0 metadata transition.
+- photo-history.js and its IndexedDB store/schema are unchanged.
+- Keep the same HTTPS origin when updating; do not clear site data.
+- Export a JSON backup before replacing app files.
+- Photos remain in IndexedDB and are not included in the ordinary JSON export.
+
+Known limits
+------------
+- Muscle mapping is rule-based by exercise name; indirect sets use a heuristic coefficient of 0.5.
+- Timer loudness depends on Android/browser audio focus, device volume and connected audio output. Vibration is best-effort.
+- Saved plans are part of the athlete database export. Ideas are stored under a separate localStorage key and included in 5.5.0 JSON export/import.

@@ -205,3 +205,42 @@ IRONLOG 5.3.0 — UNIFIED ANALYTICS CORE
 - Updated app version to 5.3.0 and Service Worker cache to v18.
 
 Compatibility note: install the new files under the same HTTPS origin. Do not clear browser site data. Export a JSON backup before updating.
+
+
+IronLog 5.5.0 — 23.12.2026
+==========================
+
+Source baseline
+---------------
+- Repository: White1241/IronLog
+- Branch: main
+- Source commit: d2387f38aceadd5a0b8468bd5d4687668ed36c95
+- User-provided source archive: IronLog_5.3.0_GitHub-main.zip
+
+Implemented
+-----------
+- Added confirmation before removing an exercise from an active workout.
+- Added editing of saved workouts: name/date/focus, exercise names/groups/notes/rest, sets, weight, reps, RIR, completion status, exercise insertion and deletion.
+- Added merge of two selected history records. Matching exercise names are combined into one exercise with appended set details; history-derived metrics are recalculated from the resulting records.
+- Added local saved plans in the profile: save imported text, edit, start and delete.
+- Added profile "Идеи и пожелания" with local persistence, edit/delete and copy-all.
+- Improved rest-timer audio with a stronger bounded gain envelope, repeated pulse and vibration when supported by the browser/device.
+- Added detailed muscle-group workload estimates for 7/30/60-day periods, including a separate heuristic indirect-set estimate.
+- Updated per-exercise metric periods to 7/30/60/180/360 days and all-time.
+- Added ironlog-55.js and updated Service Worker cache to v19.
+- Bumped app metadata version to 5.5.0 and added a fresh pre-migration snapshot key for the 5.5.0 metadata transition.
+
+Compatibility and safety
+------------------------
+- Kept the existing ironlog_db data model and legacy array history format.
+- History edits preserve set-level RIR, comments, warm-up and completion metadata in details.
+- Workout merging is confirmed before applying and replaces only the two selected records.
+- Ideas are stored under a separate localStorage key and included in 5.5.0 JSON export/import; saved plans are stored in the existing athlete database object.
+- photo-history.js and its IndexedDB schema were not changed.
+- No automatic rewriting of the user's existing workout history is performed during version migration.
+
+Limits
+------
+- Muscle mapping is rule-based by exercise name. Direct-set counts are literal; indirect workload uses a heuristic 0.5 coefficient and is not a validated physiological recovery score.
+- Timer loudness remains subject to Android/browser audio focus, device volume and connected audio output. Vibration is best-effort.
+- No full Android-device interaction test was performed in this environment.

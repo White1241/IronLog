@@ -1,4 +1,4 @@
-IRONLOG 5.3.0 — UNIFIED ANALYTICS CORE + REPORT CENTER
+IRONLOG 5.5.0 — TRAINING HISTORY EDITOR + ANALYTICS
 ======================================================
 
 IronLog 5.2.0 combines the offline analytical foundation with a unified home/gym training mode. The app works locally; it does not connect to ChatGPT and does not require network access for its calculations.
@@ -35,6 +35,23 @@ DATA PRESERVATION
 
 THEMES
 Pip-Boy, Midnight Blue, Pink, Cat Pink, Violet, Amber, Graphite and softened Light theme.
+
+IRONLOG 5.5.0 ADDITIONS
+-----------------------
+- Active workout exercise removal requires confirmation.
+- Saved history workouts can be edited: sets and exercises can be added/removed; weight, reps, RIR, exercise notes, group and rest interval can be changed.
+- Two selected history records can be merged. Matching exercise names are combined; derived statistics are recalculated from the merged record.
+- Saved plans are available in Profile: save an AI text plan, edit, start or delete.
+- Profile includes local "Идеи и пожелания" notes with edit/delete and copy-all; notes are included in 5.5.0 JSON export/import.
+- Rest timer uses a stronger bounded audio envelope, repeated pulse and vibration where supported. Actual loudness is still controlled by the operating system and audio output.
+- Detailed muscle workload estimate is available for 7/30/60 days. Direct sets and heuristic indirect sets are shown separately.
+- Exercise metric periods: 7/30/60/180/360 days and all time.
+
+DATA SAFETY NOTES FOR 5.5.0
+- The source database key remains ironlog_db. Existing history is not bulk-rewritten at startup.
+- A new pre-migration localStorage snapshot key is created before the 5.5.0 metadata transition.
+- The photo-history IndexedDB store is unchanged.
+- Keep the same HTTPS origin when updating and do not clear site data. Export JSON before replacing app files.
 
 INSTALL ON ANDROID
 1. Place the contents of the folder on HTTPS hosting.

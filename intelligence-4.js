@@ -1,6 +1,6 @@
 /* IronLog 4.0.0 — offline intelligence, exercise taxonomy, themes and quality controls.
    No network calls. All recommendations are deterministic and evidence-bounded. */
-const IRONLOG_APP_VERSION='5.2.0';
+const IRONLOG_APP_VERSION='5.5.0';
 const IRONLOG_ENGINE_VERSION='4.0.0';
 const IRONLOG_THEME_PRESETS={
  pipboy:{label:'Pip-Boy',accent:'#a8f05a',accent2:'#d4ff9b',bg:'#07100b',panel:'#101b12',panel2:'#17251a',line:'#29452b',text:'#d8f5ce',muted:'#91ad88'},
