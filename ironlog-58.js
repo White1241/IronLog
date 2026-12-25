@@ -1,4 +1,4 @@
-/* IronLog 5.8.2 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
+/* IronLog 5.8.3 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
 (function(){
 'use strict';
 const esc58=s=>safe(String(s??''));
@@ -140,5 +140,5 @@ async function openPhotoNavigator58(id){
 }
 photoViewById=function(id){openPhotoNavigator58(id).catch(()=>alert('Не удалось открыть фото'))};
 const style=document.createElement('style');style.textContent='.v58-onboarding{border-color:var(--accent);margin-bottom:12px}.photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:58px;padding:0;border-radius:12px;background:rgba(30,40,55,.82);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:38px;line-height:1}.photo-nav-prev{left:8px}.photo-nav-next{right:8px}.photo-nav:disabled{opacity:.22}.photo-lightbox .photo-nav-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}@media(max-width:480px){.photo-nav{width:38px;height:52px;font-size:32px}.photo-nav-prev{left:4px}.photo-nav-next{right:4px}}';document.head.appendChild(style);
-window.IRONLOG_58={version:'5.8.2',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
+window.IRONLOG_58={version:'5.8.3',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
 })();

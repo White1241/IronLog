@@ -124,8 +124,8 @@ startPlan=function(id){if(id==='strength-calibration'){if(v32GuardActiveStart())
 function ironlog5BuildHomeExercise(name){let x=buildExercise(name),m=homeMeta(name);if(m){x.group=m.group;x.subgroup=m.subgroup;x.category=m.category||'strength';x.equipment=m.equipment;x.movement=m.movement;x.perHand=!!m.perHand;x.note=[x.note,m.note,m.perHand?'Вес указывается на одну гантель; объём пары рассчитывается по двум гантелям.':''].filter(Boolean).join(' ')}return x}
 function ironlog5QueueMuscle(group){
  if(group==='Разгибатели позвоночника'){alert('Автоматическая рекомендация для разгибателей позвоночника отключена из соображений безопасности. Подбор упражнения — только индивидуально со специалистом.');return}
- const unsafe=x=>/становая|румынская тяга|\brdl\b|гиперэкстенз|присед|выпад|жим ногами|leg press|тяга штанги в наклоне|наклон.*штанг/i.test(x.name);
- const matches=x=>{if(unsafe(x))return false;const muscles=ironlog5CanonicalMuscles(x.name,x.group);return x.group===group||x.subgroup===group||classifyExercise(x.name)===group||muscles.some(m=>(m.muscle===group||m.group===group)&&m.role==='direct')||(group==='Руки'&&/бицепс|трицепс|сгибание рук|разгибание рук/i.test(x.name))};
+ const unsafe=x=>/становая|румынская тяга|\\brdl\\b|гиперэкстенз|присед|выпад|жим ногами|leg press|тяга штанги в наклоне|наклон.*штанг/i.test(x.name);
+ const matches=x=>{if(unsafe(x))return false;const muscles=window.IRONLOG_5?.canonicalMuscles?.(x.name,x.group)||ironlog5CanonicalMuscles(x.name,x.group);return x.group===group||x.subgroup===group||classifyExercise(x.name)===group||muscles.some(m=>(m.muscle===group||m.group===group)&&m.role==='direct')||(group==='Руки'&&/бицепс|трицепс|сгибание рук|разгибание рук/i.test(x.name))};
  const candidate=mode()==='home'?HOME_EXERCISES.find(x=>matches(x)&&availableForHome(x)):library().find(matches);
  if(!candidate){alert('В выбранном режиме нет подходящего упражнения с доступным оборудованием.');return}
  const name=candidate.name;db.nextPlanSuggestions??=[];if(db.nextPlanSuggestions.some(x=>x.name===name)){alert('Это упражнение уже добавлено в следующий план.');return}

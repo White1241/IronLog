@@ -1,0 +1,9 @@
+IRONLOG 5.8.3 — QA REPORT
+========================
+
+Base commit: 353daebf85a825935755aaf02e14cef0cf4ab4a9
+- Updated legacy muscle-queue helper to use the current canonical muscle mapping dynamically.
+- Version and Service Worker cache metadata updated.
+- JavaScript syntax parse: PASS.
+- Browser/Android and real local-database end-to-end testing: NOT RUN.
+- No database migration or changes to workout/photo history storage.

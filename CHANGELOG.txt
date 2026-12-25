@@ -303,3 +303,7 @@ IRONLOG 5.8.0 — INDIVIDUAL CALIBRATION, EXERCISE COVERAGE AND PHOTO NAVIGATION
 IRONLOG 5.8.2 — HOME ROW SAFETY FIX
 - Home rhomboid recommendations now select the supported one-arm dumbbell row; the unsupported row variant is not classified as a direct rhomboid option.
 - Calibration session focus text now matches its 6-rep / approximately 2-RIR target.
+
+
+IRONLOG 5.8.3 — CANONICAL MUSCLE QUEUE FIX
+- The legacy muscle-queue action now reads the live canonical muscle mapping from the current module, so new direct exercise mappings (trapezius, brachialis, supported home row) are used consistently.
