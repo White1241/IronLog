@@ -283,6 +283,12 @@ QA limitations:
 - Browser DOM interaction and physical Android/PWA testing: NOT RUN in this environment.
 
 
+IRONLOG 5.8.1 — MUSCLE EXERCISE MATCHING AND SAFER HOME OPTIONS
+- Muscle-balance exercise selection now matches exact muscle/subgroup mappings, not only broad exercise categories; this fixes missing picks such as trapezius and brachialis.
+- Added supported home options for row, shrugs and hammer curls; replaced loaded trunk rotation with Pallof press for obliques.
+- Automatic queue suggestions now exclude high-risk hinge/squat/leg-press/hyperextension patterns and do not auto-suggest spinal-extensor work.
+- Calibration set target refined to 6 reps with approximately 2 RIR for a more useful submaximal strength estimate.
+
 IRONLOG 5.8.0 — INDIVIDUAL CALIBRATION, EXERCISE COVERAGE AND PHOTO NAVIGATION
 - Removed the former 45-degree leg-press 10RM strength-calibration workout. It is no longer treated as a general strength test.
 - Added new-athlete onboarding with sex, age, height, body mass, optional body-fat percentage, training experience and optional starting loads for exact exercises.

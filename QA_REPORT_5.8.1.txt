@@ -1,0 +1,11 @@
+IRONLOG 5.8.1 — QA REPORT
+========================
+
+Base commit: 60b031031ff0271d66466c1fbf9f527d356e2519
+- Updated canonical muscle-to-exercise selection to match direct muscle mappings and subgroups.
+- Added supported home options for rhomboids, trapezius and brachialis; added Pallof press for obliques.
+- Automatic muscle-balance suggestions exclude spinal-extensor work and high-risk squat/hinge/leg-press/hyperextension patterns.
+- Calibration target is 6 reps with approximately 2 RIR; no maximal attempt or failure.
+- JavaScript syntax parse: PASS.
+- Browser/Android and real local-database end-to-end testing: NOT RUN.
+- No database migration or changes to workout/photo history storage.

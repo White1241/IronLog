@@ -1,4 +1,4 @@
-/* IronLog 5.8.0 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
+/* IronLog 5.8.1 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
 (function(){
 'use strict';
 const esc58=s=>safe(String(s??''));
@@ -10,7 +10,7 @@ const gym58=[
 {name:'Сгибание ног сидя в тренажёре',group:'Ноги',subgroup:'Задняя поверхность бедра',rest:90,sets:[[0,10]],note:'Таз и спина прижаты к опоре.'},
 {name:'Подъём на носки сидя в тренажёре',group:'Икры',subgroup:'Икроножные',rest:60,sets:[[0,12]]},
 {name:'Скручивания в тренажёре на пресс',group:'Пресс',subgroup:'Прямая мышца живота',rest:60,sets:[[0,12]]},
-{name:'Ротация корпуса в кроссовере на косые мышцы',group:'Пресс',subgroup:'Косые мышцы живота',rest:60,sets:[[0,10]],note:'Небольшая амплитуда, без рывков.'},
+{name:'Pallof press в кроссовере на косые мышцы',group:'Пресс',subgroup:'Косые мышцы живота',rest:60,sets:[[0,10]],note:'Небольшая амплитуда, без рывков.'},
 {name:'Планка с упором на предплечья',group:'Пресс',subgroup:'Поперечная мышца живота',rest:45,sets:[[0,20]],category:'activity'},
 {name:'Тяга каната к лицу (Face Pull)',group:'Плечи',subgroup:'Задняя дельта',rest:75,sets:[[0,12]]},
 {name:'Подъём рук в стороны в тренажёре',group:'Плечи',subgroup:'Средняя дельта',rest:75,sets:[[0,12]]},
@@ -20,8 +20,9 @@ const gym58=[
 {name:'Гиперэкстензия на римском стуле',group:'Спина',subgroup:'Разгибатели позвоночника',rest:90,sets:[[0,10]],note:'Каталожное упражнение; не добавлять автоматически. При ограничениях позвоночника — только после индивидуального допуска специалиста.'}
 ];
 const home58=[
-{name:'Шраги с гантелями (2 × 8 кг)',group:'Спина',subgroup:'Трапеции',equipment:['db8'],rest:75,sets:[[8,10]],movement:'Подъём плеч',note:'Фиксированные гантели по 8 кг; только без рывков.'},
-{name:'Молотковые сгибания с гантелями (2 × 8 кг)',group:'Бицепс',subgroup:'Плечевая',equipment:['db8'],perHand:true,rest:75,sets:[[8,10]],movement:'Сгибание локтя нейтральным хватом'},
+{name:'Тяга гантели одной рукой с опорой',group:'Спина',subgroup:'Ромбовидные',equipment:['db8'],rest:90,sets:[[8,10]],movement:'Горизонтальная тяга с опорой',note:'Свободная рука на устойчивой опоре; корпус неподвижен.'},
+{name:'Шраги с гантелями сидя с опорой (2 × 8 кг)',group:'Спина',subgroup:'Трапеции',equipment:['db8'],rest:75,sets:[[8,10]],movement:'Подъём плеч',note:'Фиксированные гантели по 8 кг; только без рывков.'},
+{name:'Молотковые сгибания сидя с гантелями (2 × 8 кг)',group:'Бицепс',subgroup:'Плечевая',equipment:['db8'],perHand:true,rest:75,sets:[[8,10]],movement:'Сгибание локтя нейтральным хватом'},
 {name:'Сгибание ног лёжа на полотенцах',group:'Ноги',subgroup:'Задняя поверхность бедра',equipment:['mat'],rest:75,sets:[[0,8]],movement:'Сгибание колена',note:'На гладкой поверхности; сокращай амплитуду при потере контроля таза.'},
 {name:'Изометрическое разгибание колена сидя',group:'Ноги',subgroup:'Квадрицепсы',equipment:[],rest:45,sets:[[0,20]],movement:'Изометрия колена',category:'activity',note:'Удержание без дополнительного веса; прекрати при дискомфорте.'},
 {name:'Вставание со стула без веса',group:'Ноги',subgroup:'Квадрицепсы',equipment:[],rest:60,sets:[[0,10]],movement:'Вставание со стула',note:'Контролируемо, с устойчивой опорой; прекрати при дискомфорте.'}
@@ -32,7 +33,7 @@ const baseCanonical58=window.IRONLOG_5?.canonicalMuscles;
 if(baseCanonical58)window.IRONLOG_5.canonicalMuscles=function(name,group=''){
  const rows=baseCanonical58(name,group)||[],n=String(name||'').toLowerCase();
  if(/молот|hammer/.test(n)){const x=rows.find(y=>y.muscle==='Плечевая');if(x)x.role='direct';else rows.push({group:'Руки',muscle:'Плечевая',role:'direct'})}
- if(/тяга гантели одной рукой/.test(n)&&!rows.some(x=>x.muscle==='Ромбовидные'&&x.role==='direct'))rows.push({group:'Спина',muscle:'Ромбовидные',role:'direct'});
+ if(/тяга гантели одной рукой с опорой/.test(n)&&!rows.some(x=>x.muscle==='Ромбовидные'&&x.role==='direct'))rows.push({group:'Спина',muscle:'Ромбовидные',role:'direct'});
  if(/разгибание колена сидя|вставание со стула/.test(n)&&!rows.some(x=>x.muscle==='Квадрицепсы'&&x.role==='direct'))rows.push({group:'Ноги',muscle:'Квадрицепсы',role:'direct'});
  return rows;
 };
@@ -69,7 +70,7 @@ function buildExercise58(name){
 buildExercise=buildExercise58;
 function onboardingList58(){
  return db.profile?.trainingMode==='home'?
- [['Жим гантелей лёжа на полу','Жим гантелей лёжа на полу'],['Тяга гантели одной рукой','Тяга гантели одной рукой'],['Жим гантелей вверх сидя','Жим гантелей вверх сидя'],['Шраги с гантелями (2 × 8 кг)','Шраги с гантелями'],['Молотковые сгибания с гантелями (2 × 8 кг)','Молотковые сгибания']]:
+ [['Жим гантелей лёжа на полу','Жим гантелей лёжа на полу'],['Тяга гантели одной рукой с опорой','Тяга гантели одной рукой с опорой'],['Жим гантелей вверх сидя','Жим гантелей вверх сидя'],['Шраги с гантелями сидя с опорой (2 × 8 кг)','Шраги с гантелями'],['Молотковые сгибания сидя с гантелями (2 × 8 кг)','Молотковые сгибания']]:
  [['Chest Press','Жим от груди в тренажёре'],['Верхняя тяга к груди (Pulldown)','Верхняя тяга'],['Hammer Low Row','Горизонтальная тяга с упором'],['Shoulder Press','Жим плечами'],['Разгибание ног в тренажёре','Разгибание ног'],['Сгибание ног сидя в тренажёре','Сгибание ног']];
 }
 function openSetup58(){
@@ -88,8 +89,8 @@ function openSetup58(){
  $('#on58Later').onclick=()=>$('#appModal')?.remove();
 }
 function startCalibration58(){
- const homeMode=db.profile?.trainingMode==='home',names=homeMode?['Жим гантелей лёжа на полу','Тяга гантели одной рукой','Жим гантелей вверх сидя','Шраги с гантелями (2 × 8 кг)','Молотковые сгибания с гантелями (2 × 8 кг)','Сгибание ног лёжа на полотенцах']:['Chest Press','Верхняя тяга к груди (Pulldown)','Hammer Low Row','Shoulder Press','Разгибание ног в тренажёре','Сгибание ног сидя в тренажёре'];
- const ex=names.map(name=>{const m=library().find(x=>x.name.toLowerCase()===name.toLowerCase())||{};return{name:name,group:m.group||classifyExercise(name),subgroup:m.subgroup,rest:m.rest||90,category:m.category||'strength',equipment:m.equipment,perHand:!!m.perHand,note:[m.note,'Перед рабочим подходом сделай лёгкую разминку. Калибровка: подбери вес на 6–8 чистых повторений, оставляя 2–3 повтора в запасе (RIR 2–3). Без максимума и отказа.'].filter(Boolean).join(' '),sets:[{weight:Number(db.profile?.startingLoads?.[name])||0,reps:8,done:false,rir:''}]}});
+ const homeMode=db.profile?.trainingMode==='home',names=homeMode?['Жим гантелей лёжа на полу','Тяга гантели одной рукой с опорой','Жим гантелей вверх сидя','Шраги с гантелями сидя с опорой (2 × 8 кг)','Молотковые сгибания сидя с гантелями (2 × 8 кг)','Сгибание ног лёжа на полотенцах']:['Chest Press','Верхняя тяга к груди (Pulldown)','Hammer Low Row','Shoulder Press','Разгибание ног в тренажёре','Сгибание ног сидя в тренажёре'];
+ const ex=names.map(name=>{const m=library().find(x=>x.name.toLowerCase()===name.toLowerCase())||{};return{name:name,group:m.group||classifyExercise(name),subgroup:m.subgroup,rest:m.rest||90,category:m.category||'strength',equipment:m.equipment,perHand:!!m.perHand,note:[m.note,'Перед рабочим подходом сделай лёгкую разминку. Калибровка: подбери вес на 6 чистых повторений с запасом около 2 повторений (RIR 2). Без максимума и отказа.'].filter(Boolean).join(' '),sets:[{weight:Number(db.profile?.startingLoads?.[name])||0,reps:6,done:false,rir:''}]}});
  db.active={id:'calibration_'+Date.now().toString(36),date:todayISO(),name:'Калибровка рабочих весов',focus:'6–8 повторов, запас 2–3 повтора; без 1ПМ и отказа.',trainingMode:homeMode?'home':'gym',calibration:true,ex:ex};save();tab='workout';render();
 }
 const oldCreate58=typeof createAthlete==='function'?createAthlete:null;
@@ -138,5 +139,5 @@ async function openPhotoNavigator58(id){
 }
 photoViewById=function(id){openPhotoNavigator58(id).catch(()=>alert('Не удалось открыть фото'))};
 const style=document.createElement('style');style.textContent='.v58-onboarding{border-color:var(--accent);margin-bottom:12px}.photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:58px;padding:0;border-radius:12px;background:rgba(30,40,55,.82);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:38px;line-height:1}.photo-nav-prev{left:8px}.photo-nav-next{right:8px}.photo-nav:disabled{opacity:.22}.photo-lightbox .photo-nav-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}@media(max-width:480px){.photo-nav{width:38px;height:52px;font-size:32px}.photo-nav-prev{left:4px}.photo-nav-next{right:4px}}';document.head.appendChild(style);
-window.IRONLOG_58={version:'5.8.0',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
+window.IRONLOG_58={version:'5.8.1',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
 })();
