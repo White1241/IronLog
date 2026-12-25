@@ -1,0 +1,32 @@
+IRONLOG 5.8.0 — QA REPORT
+========================
+
+Repository: White1241/IronLog
+Branch: main
+Base commit: b2dc46466446f6ff3509be69767b20ea9caceb5a
+
+Implemented
+-----------
+- Removed the old 45-degree leg-press 10RM calibration plan and intercepted stale plan IDs so they open the new setup instead.
+- Added athlete setup: sex, age, height, body mass, optional body-fat percentage, experience and optional starting loads for exact exercises.
+- Added a submaximal calibration session: 6–8 reps with 2–3 reps in reserve, no 1RM attempt and no failure requirement.
+- Added same-exercise history initialization and conservative double progression. Load increases require two consecutive sessions at the rep-range top with explicit RIR >= 2 for every working set. Fixed home dumbbell loads are not automatically increased.
+- Added gym exercises/mappings for every tracked muscle target, including trapezius and brachialis. Back-extensor exercise remains catalogued but is not automatically recommended.
+- Added home exercise options where the configured equipment permits them.
+- Added photo previous/next navigation, keyboard arrows and touch swipe.
+- Added queued-set confirmation on program, custom, blank and imported workout start paths.
+
+Data safety
+-----------
+- No database migration or history rewrite.
+- Existing history, measurements, plans, notes and photo IndexedDB schema remain unchanged.
+- Onboarding and startingLoads are additive profile properties.
+- Photo viewer reads existing photo blobs and does not rewrite them.
+
+Automated checks
+----------------
+- New module JavaScript syntax parse: PASS.
+- Git branch update and release tree verification: pending.
+- Browser DOM interaction / visual regression: NOT RUN.
+- Physical Android / installed PWA verification: NOT RUN.
+- End-to-end workout completion and progression test against a real local database: NOT RUN.

@@ -246,3 +246,12 @@ IRONLOG 5.7.0
 - Simplified the athlete parameter card to height, body mass, body-fat percentage and waist; all remaining measurements and body-composition fields remain available under Details.
 - The muscle-balance attention list now shows the exact date of the latest recorded workout for each group with a known direct-load date.
 - No database migration or workout-history rewrite.
+
+
+IRONLOG 5.8.0
+- New-athlete setup and exact-exercise starting-load entry.
+- Submaximal calibration with 6–8 reps and 2–3 RIR; no 1RM test or failure attempt.
+- Individualized progression based on same-exercise history; automatic increases require two consecutive successful sessions with explicit RIR.
+- Expanded gym and home exercise catalogue/muscle mapping.
+- Photo lightbox previous/next navigation.
+- Confirmation before adding muscle-balance queued sets to any new workout type.

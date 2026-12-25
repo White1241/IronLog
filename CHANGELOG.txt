@@ -281,3 +281,14 @@ IRONLOG 5.7.0 — PROFILE UX, VERSION SOURCE AND MUSCLE LOAD DATES
 QA limitations:
 - JavaScript syntax parsing: PASS.
 - Browser DOM interaction and physical Android/PWA testing: NOT RUN in this environment.
+
+
+IRONLOG 5.8.0 — INDIVIDUAL CALIBRATION, EXERCISE COVERAGE AND PHOTO NAVIGATION
+- Removed the former 45-degree leg-press 10RM strength-calibration workout. It is no longer treated as a general strength test.
+- Added new-athlete onboarding with sex, age, height, body mass, optional body-fat percentage, training experience and optional starting loads for exact exercises.
+- Added a submaximal working-weight calibration workout: 6–8 repetitions with 2–3 repetitions in reserve; no maximal attempt and no failure requirement. Gym calibration uses supported/seated machines; home calibration uses configured equipment.
+- Added exercise-specific load initialization and conservative double progression. Automatic load increases require two consecutive sessions at the top of the exercise rep range with explicit RIR >= 2 in all working sets. No weight transfer between different exercises or machines; fixed 8 kg home dumbbells do not receive invented load increments.
+- Expanded the gym exercise library and direct muscle mapping, including trapezius and brachialis. Added home options where configured equipment permits them. Spinal erector work is catalogued but excluded from automatic suggestions.
+- Added previous/next navigation to the photo lightbox, including keyboard arrows and touch swipe.
+- Muscle-balance queued sets now trigger a confirmation on every workout start path (program, custom, blank or imported): add, decline or defer.
+- No database migration, workout-history rewrite or photo-store schema change.
