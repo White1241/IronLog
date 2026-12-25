@@ -1,0 +1,27 @@
+IRONLOG 5.7.0 — QA REPORT
+========================
+
+Source baseline
+---------------
+Repository: White1241/IronLog
+Branch: main
+Base commit: 1d1ab331588919bf11b395898b648160effb2bdd
+
+Implemented checks
+------------------
+- JavaScript syntax parse for all modified/new JavaScript files: PASS.
+- Single app-version constant used by header/build and analytics metadata: PASS by source inspection.
+- Manifest version aligned to 5.7.0: PASS.
+- Service Worker cache v22 includes version.js and ironlog-57.js: PASS.
+- Profile parameter inputs are moved, not deleted; existing saveProfile IDs are preserved: PASS by source inspection.
+- Existing history, measurement and photo persistence code is not migrated or rewritten: PASS by change scope.
+
+Not run
+-------
+- Browser DOM interaction / visual regression: NOT RUN.
+- Android device / installed PWA verification: NOT RUN.
+- End-to-end add/delete idea workflow: source-level fix implemented; device verification still required.
+
+Data safety
+-----------
+No database migration. No localStorage reset. No history, measurement, plan, timer or photo records are intentionally modified by this release.

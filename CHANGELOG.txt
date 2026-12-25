@@ -268,3 +268,16 @@ QA limitations:
 - New module JavaScript syntax parse: PASS.
 - Full browser integration, visual layout and physical Android testing: NOT RUN in this environment.
 - Report equipment details are limited to the exact exercise name and optional equipment metadata saved in the workout record; no brand/model is inferred.
+
+
+IRONLOG 5.7.0 — PROFILE UX, VERSION SOURCE AND MUSCLE LOAD DATES
+- Moved the application theme selector into the Application Settings & Notes tab.
+- Fixed profile-tab reset after adding or deleting an app idea/note by retaining the selected tab across re-renders.
+- Made the athlete parameter card compact: height, body mass, body-fat percentage and waist are visible first; all other existing measurements and body-composition fields remain available under Details and continue to save normally.
+- Added the exact date of the last recorded workout to muscle-balance attention items when that date is available.
+- Added `version.js` as the single source of the current application version; the header, build/analytics metadata and module version exports read from it. Updated manifest metadata and service-worker cache/assets.
+- No database migration, workout-history rewrite, photo-history change or local-data reset.
+
+QA limitations:
+- JavaScript syntax parsing: PASS.
+- Browser DOM interaction and physical Android/PWA testing: NOT RUN in this environment.

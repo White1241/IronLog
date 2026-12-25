@@ -161,3 +161,11 @@ body[data-theme="light"] .status-warn{color:#9a5b00}
 #profile56Root{min-width:0}
 #profile56Root .profile-pane>.card{min-width:0}
 @media(max-width:390px){.profile56-tabs{top:68px}.profile56-tabs button{font-size:11px;padding:10px 5px}}
+
+/* IronLog 5.7.0 — compact athlete metrics and stable profile tabs. */
+.profile57-basic-grid{margin-top:10px}
+.profile57-details{margin:12px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.profile57-details summary{cursor:pointer;color:var(--accent);font-weight:750;font-size:13px;padding:3px 0}
+.profile57-extra-grid{margin-top:8px}
+.profile57-details label{margin-top:10px}
+.profile57-details #pbodyFatSource{margin-bottom:5px}

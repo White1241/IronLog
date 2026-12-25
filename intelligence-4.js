@@ -1,6 +1,6 @@
 /* IronLog 4.0.0 — offline intelligence, exercise taxonomy, themes and quality controls.
    No network calls. All recommendations are deterministic and evidence-bounded. */
-const IRONLOG_APP_VERSION='5.5.1';
+const IRONLOG_APP_VERSION=window.IRONLOG_VERSION||'5.7.0';
 const IRONLOG_ENGINE_VERSION='4.0.0';
 const IRONLOG_THEME_PRESETS={
  pipboy:{label:'Pip-Boy',accent:'#a8f05a',accent2:'#d4ff9b',bg:'#07100b',panel:'#101b12',panel2:'#17251a',line:'#29452b',text:'#d8f5ce',muted:'#91ad88'},
@@ -195,7 +195,7 @@ bind=function(){
 };
 
 const IRONLOG_4_MANIFEST={
- appVersion:'4.0.0',taxonomyVersion:'1.0.0',analyticsVersion:'1.0.0',
+ appVersion:window.IRONLOG_VERSION||'5.7.0',taxonomyVersion:'1.0.0',analyticsVersion:'1.0.0',
  formulas:{
   sameExerciseE1RM:{name:'Среднее Epley и Brzycki',effectiveReps:'повторы + явно записанный RIR; RPE допускается только при явно сохранённом значении',range:'1–10 эффективных повторений',warning:'оценка, не фактический максимум'},
   squatProxy:{name:'Willardson & Bressel 2004',scope:'только 45° leg press 10RM -> parallel squat 10RM; исследование на 60 мужчинах',confidence:'низкая',limitations:'только мужчины; уравнения объясняли около 25% дисперсии у новичков и 55% у опытных; диапазон между групповыми уравнениями не является доверительным интервалом',source:'Willardson & Bressel, J Strength Cond Res. 2004;18(3):567–571. PMID 15320657',warning:'не переносить на обычный жим ногами без подтверждённого угла'},

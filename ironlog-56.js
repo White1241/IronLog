@@ -156,5 +156,5 @@ function organizeProfile56() {
 }
 const bindBase56 = bind;
 bind = function() { bindBase56(); organizeProfile56(); };
-window.IRONLOG_56 = {version:'5.6.0',recordsForHistory:recordsForHistory56,muscleBalanceReport:muscleBalanceReport56,muscleBalanceText:muscleBalanceText56,reportData:reportData56,reportText:reportText56,organizeProfile:organizeProfile56};
+window.IRONLOG_56 = {version:window.IRONLOG_VERSION||'5.7.0',recordsForHistory:recordsForHistory56,muscleBalanceReport:muscleBalanceReport56,muscleBalanceText:muscleBalanceText56,reportData:reportData56,reportText:reportText56,organizeProfile:organizeProfile56};
 })();

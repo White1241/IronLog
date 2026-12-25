@@ -2,7 +2,7 @@
    Deterministic/offline only. No network calls, no fabricated cross-exercise load conversions. */
 (function(){
 'use strict';
-const V='5.5.1';
+const V=window.IRONLOG_VERSION||'5.7.0';
 const HOME_EQUIPMENT=[
  {id:'pullup',label:'Турник'},
  {id:'pushup',label:'Опоры для отжиманий'},
@@ -91,7 +91,7 @@ home=function(){
  ${hmode==='home'?`<div class="section">Домашнее оборудование</div><div class="card"><div class="small muted">Доступный инвентарь используется при фильтрации упражнений.</div><div class="v5-equip">${eq.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div><div class="small muted" style="margin-top:8px">Штанга: фиксированные 35 кг в сборе · гантели: 2 × 8 кг.</div><button class="secondary" id="v5EditEquipment" style="width:100%;margin-top:10px">Настроить оборудование</button></div>`:''}
  <div class="section">${hmode==='home'?'Домашние программы':'Программы тренировок'}</div><div class="grid">${plansNow.map(p=>`<button class="secondary v5-plan" data-v5-plan="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small muted">${esc(p.focus||'')}</span></button>`).join('')}</div>
  <div class="row" style="margin:14px 0 8px"><b>Быстрый старт</b><button class="ghost" id="custom">Своя тренировка</button></div><div class="grid" style="margin-bottom:10px"><button class="secondary" id="importPlan">✦ Импорт от ИИ</button><button class="secondary" id="goStats">Аналитика</button></div><button class="ghost" id="empty" style="width:100%;margin-bottom:10px">Пустая тренировка с нуля</button><div class="card"><div class="row"><div><b>${last?esc(last.name):'История пока пуста'}</b><div class="small muted">${last?fmtDate(last.date):'Сохраняй занятия — здесь появится динамика.'}</div></div><button class="secondary" data-tab-go="history">История</button></div></div>
- ${ironlog5ProgressionPanel()}<div class="section">Контроль мышечного баланса</div><div class="card">${under.length?under.slice(0,4).map(x=>`<div class="listitem"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.days===null?'Нет данных':`${x.days} дн. назад`}</span></div><div class="small muted">${esc(x.reason)}</div><button class="ghost" data-add-muscle="${esc(x.name)}" style="margin-top:6px">Добавить в следующий план</button></div>`).join(''):'<div class="small muted">Пока нет групп с достаточными данными для рекомендации.</div>'}<div class="small muted" style="margin-top:8px">Это подсказки по журналу прямой нагрузки, не медицинская оценка восстановления.</div></div>
+ ${ironlog5ProgressionPanel()}<div class="section">Контроль мышечного баланса</div><div class="card">${under.length?under.slice(0,4).map(x=>`<div class="listitem"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.days===null?'Нет данных':`${x.days} дн. назад`}</span></div>${x.last?`<div class="small muted">Последняя тренировка: ${fmtDate(x.last)}</div>`:''}<div class="small muted">${esc(x.reason)}</div><button class="ghost" data-add-muscle="${esc(x.name)}" style="margin-top:6px">Добавить в следующий план</button></div>`).join(''):'<div class="small muted">Пока нет групп с достаточными данными для рекомендации.</div>'}<div class="small muted" style="margin-top:8px">Это подсказки по журналу прямой нагрузки, не медицинская оценка восстановления.</div></div>
  ${(db.nextPlanSuggestions||[]).length?`<div class="section">Добавлено в следующий план</div><div class="card">${db.nextPlanSuggestions.map((x,i)=>`<div class="row listitem"><span>${esc(x.name)}</span><button class="ghost" data-remove-suggestion="${i}">×</button></div>`).join('')}<div class="small muted">Эти упражнения будут добавлены при следующем запуске программы.</div></div>`:''}<div class="card photo-home-card"><div class="row"><div><b>Фотоистория</b><div class="small muted">Сравнение физического развития по датам.</div></div><button class="secondary" data-tab-go="photos">Открыть</button></div></div>
  `;
 };
@@ -160,7 +160,7 @@ document.querySelectorAll('[data-v5-version-old]').forEach(x=>x.remove());
 try{if(localStorage.getItem('ironlog_app_version_5')!==V){if(!localStorage.getItem('ironlog_pre_migration_backup_v5_5')){const values={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ironlog_'))values[k]=localStorage.getItem(k)}localStorage.setItem('ironlog_pre_migration_backup_v5_5',JSON.stringify({createdAt:new Date().toISOString(),fromVersion:localStorage.getItem('ironlog_app_version_5')||'legacy',toVersion:V,values}))}db.profile??={};db.profile.trainingMode=db.profile.trainingMode==='home'?'home':'gym';db.profile.statsMode=['all','gym','home'].includes(db.profile.statsMode)?db.profile.statsMode:'all';db.profile.homeEquipment=Array.isArray(db.profile.homeEquipment)?db.profile.homeEquipment:HOME_EQUIPMENT.map(x=>x.id);db.ironlogAppVersion=V;save();localStorage.setItem('ironlog_app_version_5',V)}}catch(e){console.warn('IronLog v5.3 metadata migration was not completed; original data remains untouched.',e)}
 
 // IronLog 5.2.0 statistics and report rebuild: canonical muscle ownership, completed-set accounting and mode filters.
-const IRONLOG_BUILD_VERSION='5.3.0';
+const IRONLOG_BUILD_VERSION=window.IRONLOG_VERSION||'5.7.0';
 function ironlog5ModeOfWorkout(h){
  const explicit=h?.trainingMode||h?.mode||h?.details?.find(x=>x.trainingMode)?.trainingMode;
  if(explicit==='home'||explicit==='gym')return explicit;

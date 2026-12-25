@@ -1,4 +1,4 @@
-IRONLOG 5.5.1 — TRAINING HISTORY EDITOR + MUSCLE BALANCE
+IRONLOG 5.7.0 — PROFILE, SETTINGS AND VERSION CONSOLIDATION
 ======================================================
 
 IronLog 5.2.0 combines the offline analytical foundation with a unified home/gym training mode. The app works locally; it does not connect to ChatGPT and does not require network access for its calculations.
@@ -237,3 +237,12 @@ IRONLOG 5.1.0 — STATISTICS REBUILD
 
 
 Версия 5.5.1: оперативный мышечный баланс теперь находится на главной странице. Оценка ведётся по завершённым прямым рабочим подходам за скользящие 10 дней; косвенные подходы показываются отдельно. Цвета являются ориентиром объёма/давности записи, а не оценкой медицинского восстановления. История снова отображает комментарии к подходам и заметки к упражнениям; карточки и кнопки адаптированы для узких экранов.
+
+
+IRONLOG 5.7.0
+- One authoritative app-version source (`version.js`) drives the header, analytics/build metadata and module version exports; manifest metadata is aligned to the same release.
+- Moved application theme controls into Application Settings.
+- Preserved the selected Profile / Settings tab across re-renders, including adding and deleting app notes.
+- Simplified the athlete parameter card to height, body mass, body-fat percentage and waist; all remaining measurements and body-composition fields remain available under Details.
+- The muscle-balance attention list now shows the exact date of the latest recorded workout for each group with a known direct-load date.
+- No database migration or workout-history rewrite.
