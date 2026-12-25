@@ -267,3 +267,6 @@ IRONLOG 5.8.1
 
 
 5.8.4 patch: fixed home loads and bodyweight movements progress through repetitions; adjustable gym loads progress through conservative weight increments.
+
+
+5.8.5 patch: one-arm row and dumbbell shrug entries explicitly store load per hand.

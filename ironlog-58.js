@@ -1,10 +1,10 @@
-/* IronLog 5.8.4 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
+/* IronLog 5.8.5 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
 (function(){
 'use strict';
 const esc58=s=>safe(String(s??''));
 const gym58=[
 {name:'Шраги в тренажёре с опорой',group:'Спина',subgroup:'Трапеции',rest:90,sets:[[0,10]],note:'Контролируй движение, без рывков.'},
-{name:'Шраги с гантелями',group:'Спина',subgroup:'Трапеции',rest:90,sets:[[0,10]]},
+{name:'Шраги с гантелями',group:'Спина',subgroup:'Трапеции',perHand:true,rest:90,sets:[[0,10]]},
 {name:'Молотковые сгибания на нижнем блоке',group:'Бицепс',subgroup:'Плечевая',rest:75,sets:[[0,10]]},
 {name:'Разгибание ног в тренажёре',group:'Ноги',subgroup:'Квадрицепсы',rest:90,sets:[[0,10]]},
 {name:'Сгибание ног сидя в тренажёре',group:'Ноги',subgroup:'Задняя поверхность бедра',rest:90,sets:[[0,10]],note:'Таз и спина прижаты к опоре.'},
@@ -20,8 +20,8 @@ const gym58=[
 {name:'Гиперэкстензия на римском стуле',group:'Спина',subgroup:'Разгибатели позвоночника',rest:90,sets:[[0,10]],note:'Каталожное упражнение; не добавлять автоматически. При ограничениях позвоночника — только после индивидуального допуска специалиста.'}
 ];
 const home58=[
-{name:'Тяга гантели одной рукой с опорой',group:'Спина',subgroup:'Ромбовидные',equipment:['db8'],rest:90,sets:[[8,10]],movement:'Горизонтальная тяга с опорой',note:'Свободная рука на устойчивой опоре; корпус неподвижен.'},
-{name:'Шраги с гантелями сидя с опорой (2 × 8 кг)',group:'Спина',subgroup:'Трапеции',equipment:['db8'],rest:75,sets:[[8,10]],movement:'Подъём плеч',note:'Фиксированные гантели по 8 кг; только без рывков.'},
+{name:'Тяга гантели одной рукой с опорой',group:'Спина',subgroup:'Ромбовидные',equipment:['db8'],perHand:true,rest:90,sets:[[8,10]],movement:'Горизонтальная тяга с опорой',note:'Свободная рука на устойчивой опоре; корпус неподвижен.'},
+{name:'Шраги с гантелями сидя с опорой (2 × 8 кг)',group:'Спина',subgroup:'Трапеции',equipment:['db8'],perHand:true,rest:75,sets:[[8,10]],movement:'Подъём плеч',note:'Фиксированные гантели по 8 кг; только без рывков.'},
 {name:'Молотковые сгибания сидя с гантелями (2 × 8 кг)',group:'Бицепс',subgroup:'Плечевая',equipment:['db8'],perHand:true,rest:75,sets:[[8,10]],movement:'Сгибание локтя нейтральным хватом'},
 {name:'Сгибание ног лёжа на полотенцах',group:'Ноги',subgroup:'Задняя поверхность бедра',equipment:['mat'],rest:75,sets:[[0,8]],movement:'Сгибание колена',note:'На гладкой поверхности; сокращай амплитуду при потере контроля таза.'},
 {name:'Изометрическое разгибание колена сидя',group:'Ноги',subgroup:'Квадрицепсы',equipment:[],rest:45,sets:[[0,20]],movement:'Изометрия колена',category:'activity',note:'Удержание без дополнительного веса; прекрати при дискомфорте.'},
@@ -140,5 +140,5 @@ async function openPhotoNavigator58(id){
 }
 photoViewById=function(id){openPhotoNavigator58(id).catch(()=>alert('Не удалось открыть фото'))};
 const style=document.createElement('style');style.textContent='.v58-onboarding{border-color:var(--accent);margin-bottom:12px}.photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:58px;padding:0;border-radius:12px;background:rgba(30,40,55,.82);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:38px;line-height:1}.photo-nav-prev{left:8px}.photo-nav-next{right:8px}.photo-nav:disabled{opacity:.22}.photo-lightbox .photo-nav-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}@media(max-width:480px){.photo-nav{width:38px;height:52px;font-size:32px}.photo-nav-prev{left:4px}.photo-nav-next{right:4px}}';document.head.appendChild(style);
-window.IRONLOG_58={version:'5.8.4',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
+window.IRONLOG_58={version:'5.8.5',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
 })();

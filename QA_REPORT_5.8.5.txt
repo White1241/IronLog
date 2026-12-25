@@ -1,0 +1,8 @@
+IRONLOG 5.8.5 — QA REPORT
+========================
+
+Base commit: 4aa9f2ffc7a4c930d661c74b2765501a21d88f7b
+- Marked dumbbell shrugs and supported one-arm dumbbell rows as per-hand load exercises.
+- JavaScript syntax parse: PASS.
+- Browser/Android and real local-database end-to-end testing: NOT RUN.
+- No database migration or changes to workout/photo history storage.

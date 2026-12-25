@@ -312,3 +312,7 @@ IRONLOG 5.8.3 — CANONICAL MUSCLE QUEUE FIX
 IRONLOG 5.8.4 — FIXED-LOAD PROGRESSION
 - Home/fixed-load and bodyweight exercises now progress through repetitions after two successful sessions with RIR >= 2, instead of attempting to increase a fixed dumbbell/barbell load.
 - Gym exercises with measured adjustable loads continue to use small weight increments.
+
+
+IRONLOG 5.8.5 — DUMBBELL LOAD UNITS
+- Marked one-arm dumbbell rows and dumbbell shrugs as per-hand loads so the app does not confuse the weight of one dumbbell with combined weight.
