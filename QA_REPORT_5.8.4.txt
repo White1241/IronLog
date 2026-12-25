@@ -1,0 +1,9 @@
+IRONLOG 5.8.4 — QA REPORT
+========================
+
+Base commit: 317d754d85dc368ea3165c679abec14e03c19b8c
+- Fixed-load/home/bodyweight progression uses +1 rep after two successful sessions at the rep cap with explicit RIR >= 2.
+- Adjustable gym loads use conservative small weight increments under the same two-session condition.
+- JavaScript syntax parse: PASS.
+- Browser/Android and real local-database end-to-end testing: NOT RUN.
+- No database migration or changes to workout/photo history storage.

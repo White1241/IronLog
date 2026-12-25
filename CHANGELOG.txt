@@ -307,3 +307,8 @@ IRONLOG 5.8.2 — HOME ROW SAFETY FIX
 
 IRONLOG 5.8.3 — CANONICAL MUSCLE QUEUE FIX
 - The legacy muscle-queue action now reads the live canonical muscle mapping from the current module, so new direct exercise mappings (trapezius, brachialis, supported home row) are used consistently.
+
+
+IRONLOG 5.8.4 — FIXED-LOAD PROGRESSION
+- Home/fixed-load and bodyweight exercises now progress through repetitions after two successful sessions with RIR >= 2, instead of attempting to increase a fixed dumbbell/barbell load.
+- Gym exercises with measured adjustable loads continue to use small weight increments.

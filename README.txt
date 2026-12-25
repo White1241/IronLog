@@ -264,3 +264,6 @@ IRONLOG 5.8.1
 
 
 5.8.3 patch: the muscle-balance queue action now uses the same live canonical muscle-to-exercise mapping as the expanded library.
+
+
+5.8.4 patch: fixed home loads and bodyweight movements progress through repetitions; adjustable gym loads progress through conservative weight increments.
