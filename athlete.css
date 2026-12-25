@@ -152,12 +152,3 @@ body[data-theme="light"] .status-warn{color:#9a5b00}
  .history-actions button:last-child{grid-column:1/-1}
  .history-comment-input{grid-column:1/-1}
 }
-
-
-/* IronLog 5.6.0 — separate athlete profile from application settings. */
-.profile56-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;position:sticky;top:76px;z-index:3;padding:8px 0;background:var(--bg)}
-.profile56-tabs button{min-width:0;padding:11px 8px;font-size:12px;white-space:normal}
-.profile-pane[hidden]{display:none!important}
-#profile56Root{min-width:0}
-#profile56Root .profile-pane>.card{min-width:0}
-@media(max-width:390px){.profile56-tabs{top:68px}.profile56-tabs button{font-size:11px;padding:10px 5px}}
