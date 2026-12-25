@@ -258,3 +258,6 @@ IRONLOG 5.8.1
 
 
 5.8.1 patch: direct muscle-to-exercise matching now uses canonical muscle mappings and subgroups; high-risk spinal-loading patterns are excluded from automatic queued recommendations.
+
+
+5.8.2 patch: supported one-arm home row is the direct rhomboid recommendation; calibration description and set target are aligned.

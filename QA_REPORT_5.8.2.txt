@@ -1,0 +1,10 @@
+IRONLOG 5.8.2 — QA REPORT
+========================
+
+Base commit: ce04941ed1961e170c870a3414a2347554347253
+- Home rhomboid recommendation prefers a supported one-arm row; unsupported variant no longer maps as direct rhomboid work.
+- Calibration focus text aligned to 6 reps / approximately 2 RIR.
+- Version and PWA cache metadata updated.
+- JavaScript syntax parse: PASS.
+- Browser/Android and real local-database end-to-end testing: NOT RUN.
+- No database migration or changes to workout/photo history storage.

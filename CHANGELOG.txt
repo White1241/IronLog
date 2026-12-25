@@ -298,3 +298,8 @@ IRONLOG 5.8.0 — INDIVIDUAL CALIBRATION, EXERCISE COVERAGE AND PHOTO NAVIGATION
 - Added previous/next navigation to the photo lightbox, including keyboard arrows and touch swipe.
 - Muscle-balance queued sets now trigger a confirmation on every workout start path (program, custom, blank or imported): add, decline or defer.
 - No database migration, workout-history rewrite or photo-store schema change.
+
+
+IRONLOG 5.8.2 — HOME ROW SAFETY FIX
+- Home rhomboid recommendations now select the supported one-arm dumbbell row; the unsupported row variant is not classified as a direct rhomboid option.
+- Calibration session focus text now matches its 6-rep / approximately 2-RIR target.

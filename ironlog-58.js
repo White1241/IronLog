@@ -1,4 +1,4 @@
-/* IronLog 5.8.1 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
+/* IronLog 5.8.2 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
 (function(){
 'use strict';
 const esc58=s=>safe(String(s??''));
@@ -33,6 +33,7 @@ const baseCanonical58=window.IRONLOG_5?.canonicalMuscles;
 if(baseCanonical58)window.IRONLOG_5.canonicalMuscles=function(name,group=''){
  const rows=baseCanonical58(name,group)||[],n=String(name||'').toLowerCase();
  if(/молот|hammer/.test(n)){const x=rows.find(y=>y.muscle==='Плечевая');if(x)x.role='direct';else rows.push({group:'Руки',muscle:'Плечевая',role:'direct'})}
+ if(/тяга гантели одной рукой/.test(n)&&!/с опорой/.test(n)){for(let i=rows.length-1;i>=0;i--)if(rows[i].muscle==='Ромбовидные')rows.splice(i,1)}
  if(/тяга гантели одной рукой с опорой/.test(n)&&!rows.some(x=>x.muscle==='Ромбовидные'&&x.role==='direct'))rows.push({group:'Спина',muscle:'Ромбовидные',role:'direct'});
  if(/разгибание колена сидя|вставание со стула/.test(n)&&!rows.some(x=>x.muscle==='Квадрицепсы'&&x.role==='direct'))rows.push({group:'Ноги',muscle:'Квадрицепсы',role:'direct'});
  return rows;
@@ -91,7 +92,7 @@ function openSetup58(){
 function startCalibration58(){
  const homeMode=db.profile?.trainingMode==='home',names=homeMode?['Жим гантелей лёжа на полу','Тяга гантели одной рукой с опорой','Жим гантелей вверх сидя','Шраги с гантелями сидя с опорой (2 × 8 кг)','Молотковые сгибания сидя с гантелями (2 × 8 кг)','Сгибание ног лёжа на полотенцах']:['Chest Press','Верхняя тяга к груди (Pulldown)','Hammer Low Row','Shoulder Press','Разгибание ног в тренажёре','Сгибание ног сидя в тренажёре'];
  const ex=names.map(name=>{const m=library().find(x=>x.name.toLowerCase()===name.toLowerCase())||{};return{name:name,group:m.group||classifyExercise(name),subgroup:m.subgroup,rest:m.rest||90,category:m.category||'strength',equipment:m.equipment,perHand:!!m.perHand,note:[m.note,'Перед рабочим подходом сделай лёгкую разминку. Калибровка: подбери вес на 6 чистых повторений с запасом около 2 повторений (RIR 2). Без максимума и отказа.'].filter(Boolean).join(' '),sets:[{weight:Number(db.profile?.startingLoads?.[name])||0,reps:6,done:false,rir:''}]}});
- db.active={id:'calibration_'+Date.now().toString(36),date:todayISO(),name:'Калибровка рабочих весов',focus:'6–8 повторов, запас 2–3 повтора; без 1ПМ и отказа.',trainingMode:homeMode?'home':'gym',calibration:true,ex:ex};save();tab='workout';render();
+ db.active={id:'calibration_'+Date.now().toString(36),date:todayISO(),name:'Калибровка рабочих весов',focus:'6 повторов, RIR около 2; без 1ПМ и отказа.',trainingMode:homeMode?'home':'gym',calibration:true,ex:ex};save();tab='workout';render();
 }
 const oldCreate58=typeof createAthlete==='function'?createAthlete:null;
 if(oldCreate58)createAthlete=function(){oldCreate58();if(db.history?.length===0){db.profile.needsOnboarding=true;save();openSetup58()}};
@@ -139,5 +140,5 @@ async function openPhotoNavigator58(id){
 }
 photoViewById=function(id){openPhotoNavigator58(id).catch(()=>alert('Не удалось открыть фото'))};
 const style=document.createElement('style');style.textContent='.v58-onboarding{border-color:var(--accent);margin-bottom:12px}.photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:58px;padding:0;border-radius:12px;background:rgba(30,40,55,.82);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:38px;line-height:1}.photo-nav-prev{left:8px}.photo-nav-next{right:8px}.photo-nav:disabled{opacity:.22}.photo-lightbox .photo-nav-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}@media(max-width:480px){.photo-nav{width:38px;height:52px;font-size:32px}.photo-nav-prev{left:4px}.photo-nav-next{right:4px}}';document.head.appendChild(style);
-window.IRONLOG_58={version:'5.8.1',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
+window.IRONLOG_58={version:'5.8.2',gymCoverage:()=>{const names=['Большая грудная','Широчайшие','Ромбовидные','Трапеции','Передняя дельта','Средняя дельта','Задняя дельта','Бицепс','Трицепс','Плечевая','Квадрицепсы','Задняя поверхность бедра','Ягодичные','Икроножные','Прямая мышца живота','Косые мышцы живота','Поперечная мышца живота','Разгибатели позвоночника'];return names.map(m=>({muscle:m,exercise:library().find(x=>(window.IRONLOG_5?.canonicalMuscles?.(x.name)||[]).some(y=>y.muscle===m&&y.role==='direct'))?.name||null,automatic:m!=='Разгибатели позвоночника'}))},openOnboarding:openSetup58,startCalibration:startCalibration58,photoOpenNavigator:openPhotoNavigator58};
 })();
