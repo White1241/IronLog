@@ -253,3 +253,18 @@ IRONLOG 5.5.1 — корректировка мышечного баланса �
 - При объединении одинаковых упражнений заметки упражнений объединяются, комментарии отдельных подходов сохраняются.
 - Кнопки истории переведены на адаптивную раскладку с переносом на узких экранах.
 - Версия приложения 5.5.1; Service Worker cache v20.
+
+
+IRONLOG 5.6.0 — CLEAN ANALYTICS, VERIFIED RECORDS, REPORT MUSCLE BALANCE
+- Removed the equal-period comparison panel from Statistics; no underlying history or analytics data is deleted.
+- Removed the duplicate muscle-load detail from Statistics; the operational muscle-balance dashboard remains on Home.
+- Rebuilt personal-record display so every record is tied to its exact completed set, load, repetitions and date. Shows eligible estimated 1RM, heaviest working set and best-repetition set without combining unrelated maxima.
+- Added period-based muscle-balance detail to muscle, statistics, full and AI reports. Reports list direct and indirect working sets by muscle and name the exact recorded exercise/machine for each completed set; saved equipment metadata is included when available.
+- Split Profile into Athlete Profile and Application Settings & Notes tabs. Body measurements, goals and saved training plans remain with the athlete; reports, timer preferences, backup controls and app ideas are grouped under settings.
+- Added ironlog-56.js, updated visible build to 5.6.0 and Service Worker cache to v21.
+- No database migration or workout-history rewrite. Existing ironlog_db, history, measurements, saved plans, ideas, timer data and photo IndexedDB remain untouched.
+
+QA limitations:
+- New module JavaScript syntax parse: PASS.
+- Full browser integration, visual layout and physical Android testing: NOT RUN in this environment.
+- Report equipment details are limited to the exact exercise name and optional equipment metadata saved in the workout record; no brand/model is inferred.

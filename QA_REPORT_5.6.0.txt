@@ -1,0 +1,40 @@
+IRONLOG 5.6.0 — QA REPORT
+========================
+
+Source
+------
+Repository: White1241/IronLog
+Branch: main
+Base commit: 43fe61ec37194987fdd1c20863577e6c5b93b6a4
+Version: 5.5.1 -> 5.6.0
+
+Changes
+-------
+- Statistics no longer renders the equal-period comparison panel.
+- Statistics no longer repeats the muscle-load breakdown; Home remains the operational muscle-balance dashboard.
+- Personal records now show paired values from the same completed set: estimated 1RM (only for eligible movements and valid effective repetitions), heaviest working set, and best-repetition set with its exact load and date.
+- Muscle reports support the existing report period selector and list direct/indirect working-set totals by muscle, exact exercise/machine names, per-exercise set counts, last direct-load date, and saved equipment metadata where present.
+- Profile is split into Athlete Profile and Application Settings & Notes tabs.
+- Added ironlog-56.js and bumped Service Worker cache to v21.
+
+Data safety
+-----------
+- No database schema migration.
+- No history, measurements, profile, saved-plan, ideas, timer or photo records are rewritten.
+- Existing localStorage key ironlog_db is unchanged.
+- Photo IndexedDB schema is untouched.
+- The report reads saved history and adds derived report-only data; it does not persist derived muscle totals into the database.
+
+Checks
+------
+- New module JavaScript syntax parse using Function constructor: PASS.
+- Source integration points reviewed against the current main branch: PASS.
+- Full pre-existing test suite: NOT RUN.
+- Browser runtime / DOM interaction smoke test: NOT RUN.
+- Physical Android layout and PWA cache refresh test: NOT RUN.
+
+Known limits
+------------
+- Muscle mapping remains the application's canonical rule-based exercise mapping, not a physiological measurement.
+- Only saved exercise names and explicitly stored equipment metadata are reported. The app does not infer a machine brand or model.
+- Estimated 1RM is an estimate, not a tested maximum.
