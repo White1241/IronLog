@@ -122,3 +122,33 @@ body[data-theme="light"] .terminal-strip{border-color:var(--line);color:var(--mu
 body[data-theme="light"] button{color:#fff}
 body[data-theme="light"] .status-good{color:#18794e}
 body[data-theme="light"] .status-warn{color:#9a5b00}
+
+/* IronLog 5.5.1 — responsive history layout and muscle-balance status */
+.card{min-width:0}
+.history-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;min-width:0}
+.history-volume{flex:1 1 105px;min-width:0;overflow-wrap:anywhere}
+.history-actions{display:flex;flex:1 1 230px;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+.history-actions button{flex:1 1 88px;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:10px 9px}
+.history-set-note{color:var(--orange);overflow-wrap:anywhere}
+.history-ex-note{margin-top:4px;overflow-wrap:anywhere}
+.history-comment-input{grid-column:2/-1;margin-top:2px;font-size:12px;padding:8px 9px}
+.mb-card{overflow:hidden;min-width:0}
+.mb-legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:11px}
+.mb-group{border-top:1px solid var(--line);padding:8px 0}
+.mb-group summary{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer;font-weight:800;list-style:none}
+.mb-group summary::-webkit-details-marker{display:none}
+.mb-group summary:after{content:'＋';color:var(--muted);margin-left:4px}
+.mb-group[open] summary:after{content:'−'}
+.mb-muscle{padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.mb-muscle .row{align-items:flex-start;flex-wrap:wrap}
+.mb-muscle .small{overflow-wrap:anywhere}
+.mb-status{font-size:11px;font-weight:800;white-space:normal}
+.mb-green{color:#55c98b}.mb-yellow{color:#e6c45f}.mb-orange{color:#f39a45}.mb-red{color:#f06b78}.mb-neutral{color:var(--muted)}
+.mb-add{margin-top:7px;padding:8px 10px;font-size:11px}
+@media(max-width:420px){
+ .history-footer{display:block}
+ .history-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;width:100%}
+ .history-actions button{width:100%;min-width:0;padding:10px 7px;font-size:11px}
+ .history-actions button:last-child{grid-column:1/-1}
+ .history-comment-input{grid-column:1/-1}
+}

@@ -244,3 +244,12 @@ Limits
 - Muscle mapping is rule-based by exercise name. Direct-set counts are literal; indirect workload uses a heuristic 0.5 coefficient and is not a validated physiological recovery score.
 - Timer loudness remains subject to Android/browser audio focus, device volume and connected audio output. Vibration is best-effort.
 - No full Android-device interaction test was performed in this environment.
+
+
+IRONLOG 5.5.1 — корректировка мышечного баланса и истории
+- Главная панель мышечного баланса стала единственным местом оперативного контроля: раскрытие по группам до конкретных мышц, скользящее окно 10 дней, прямые/косвенные подходы, цветовые статусы и адресное добавление упражнения с двумя рабочими подходами.
+- Удалён повторный блок детализации нагрузки по мышцам из статистики; статистика оставлена для прогрессии и иных аналитических задач.
+- Возвращено отображение комментариев к подходам и заметок к упражнениям в истории; комментарии редактируются в редакторе записи.
+- При объединении одинаковых упражнений заметки упражнений объединяются, комментарии отдельных подходов сохраняются.
+- Кнопки истории переведены на адаптивную раскладку с переносом на узких экранах.
+- Версия приложения 5.5.1; Service Worker cache v20.

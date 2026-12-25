@@ -1,0 +1,31 @@
+IRONLOG 5.5.1 — QA REPORT
+
+BASELINE
+- Built from the verified IronLog 5.5.0 archive supplied in this conversation.
+- Existing database key ironlog_db is unchanged.
+- No destructive history rewrite or photo IndexedDB migration was added.
+- Service Worker cache incremented to ironlog-athlete-v20.
+
+CHANGES VERIFIED IN SOURCE
+- The home dashboard replaces the old coarse group-only muscle-attention card with expandable groups and individual muscles.
+- Muscle balance reads the shared IronLog 5.x canonical muscle map and completed working-set analytics for a rolling 10-day window.
+- Direct sets determine target attainment; indirect sets are shown separately and do not fulfil the direct-set target. Warm-up, unfinished, and activity sets are excluded by the shared analytics.
+- Target ranges are configured per muscle in ironlog-55.js. Status colors distinguish sufficient volume, repeat-needed, low volume, and no direct load.
+- Recommendations select an exercise mapped directly to the target muscle and queue two working sets. Axial-loading / back-risk exercise name patterns are excluded from automatic suggestions.
+- The extra muscle-detail panel is no longer appended to Statistics; progression and exercise metrics remain.
+- History cards display set comments and exercise notes. History editor supports per-set comments and exercise notes.
+- Merging same-name exercises combines exercise notes and retains each set's note.
+- History action buttons use a responsive flex/grid layout and wrap on narrow screens.
+
+AUTOMATED TESTS
+- 12/12 existing core assertions passed.
+- 9/9 5.5.x tests passed, including history comments rendering, rolling 10-day muscle status, edit compatibility, and merge metadata.
+- 10 JavaScript files passed node --check.
+- manifest.webmanifest JSON parsed successfully.
+- All Service Worker precache assets verified present.
+- ZIP integrity checked after packaging.
+
+LIMITATIONS
+- A full Chromium smoke test did not complete in this environment (headless process timed out).
+- No physical Android device test was possible. Responsive layout was implemented and source-checked, but final visual verification should be done on the user's phone.
+- Muscle-set targets are initial coaching heuristics for a 10-day rolling window, not medical or universal hypertrophy norms. They should be calibrated from several weeks of actual logged training.
