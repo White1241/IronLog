@@ -1,4 +1,4 @@
-/* IronLog 5.8.5 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
+/* IronLog 5.8.6 — individualized calibration, muscle exercise coverage, photo navigation and queued-set confirmation. */
 (function(){
 'use strict';
 const esc58=s=>safe(String(s??''));
@@ -17,7 +17,10 @@ const gym58=[
 {name:'Сгибание рук на нижнем блоке',group:'Бицепс',subgroup:'Бицепс',rest:75,sets:[[0,10]]},
 {name:'Разгибание рук на верхнем блоке',group:'Трицепс',subgroup:'Трицепс',rest:75,sets:[[0,10]]},
 {name:'Тяга горизонтального блока с упором в грудь',group:'Спина',subgroup:'Ромбовидные',rest:105,sets:[[0,10]],note:'Грудь остаётся на опоре; не помогай корпусом.'},
-{name:'Гиперэкстензия на римском стуле',group:'Спина',subgroup:'Разгибатели позвоночника',rest:90,sets:[[0,10]],note:'Каталожное упражнение; не добавлять автоматически. При ограничениях позвоночника — только после индивидуального допуска специалиста.'}
+{name:'Гиперэкстензия на римском стуле',group:'Спина',subgroup:'Разгибатели позвоночника',rest:90,sets:[[0,10]],note:'Каталожное упражнение; не добавлять автоматически. При ограничениях позвоночника — только после индивидуального допуска специалиста.'},
+{name:'Incline Press (plate-loaded)',group:'Грудь',subgroup:'Большая грудная',rest:120,sets:[[0,10]],note:'Рычажный жим под наклоном с дисками. Отдельная история и рабочие веса; не объединять с Chest Press.'},
+{name:'Pec Fly (plate-loaded)',group:'Грудь',subgroup:'Большая грудная',rest:75,sets:[[0,10]],note:'Рычажное сведение рук с дисками. Отдельная история и рабочие веса; не объединять с Pec Deck.'},
+{name:'Reverse Fly (plate-loaded)',group:'Плечи',subgroup:'Задняя дельта',rest:75,sets:[[0,12]],note:'Рычажное разведение на заднюю дельту с дисками. Отдельная история и рабочие веса; не объединять с Reverse Fly на другом тренажёре.'}
 ];
 const home58=[
 {name:'Тяга гантели одной рукой с опорой',group:'Спина',subgroup:'Ромбовидные',equipment:['db8'],perHand:true,rest:90,sets:[[8,10]],movement:'Горизонтальная тяга с опорой',note:'Свободная рука на устойчивой опоре; корпус неподвижен.'},
@@ -36,6 +39,8 @@ if(baseCanonical58)window.IRONLOG_5.canonicalMuscles=function(name,group=''){
  if(/тяга гантели одной рукой/.test(n)&&!/с опорой/.test(n)){for(let i=rows.length-1;i>=0;i--)if(rows[i].muscle==='Ромбовидные')rows.splice(i,1)}
  if(/тяга гантели одной рукой с опорой/.test(n)&&!rows.some(x=>x.muscle==='Ромбовидные'&&x.role==='direct'))rows.push({group:'Спина',muscle:'Ромбовидные',role:'direct'});
  if(/разгибание колена сидя|вставание со стула/.test(n)&&!rows.some(x=>x.muscle==='Квадрицепсы'&&x.role==='direct'))rows.push({group:'Ноги',muscle:'Квадрицепсы',role:'direct'});
+ if(/incline press \(plate-loaded\)|pec fly \(plate-loaded\)/.test(n)&&!rows.some(x=>x.muscle==='Большая грудная'&&x.role==='direct'))rows.push({group:'Грудь',muscle:'Большая грудная',role:'direct'});
+ if(/reverse fly \(plate-loaded\)/.test(n)&&!rows.some(x=>x.muscle==='Задняя дельта'&&x.role==='direct'))rows.push({group:'Плечи',muscle:'Задняя дельта',role:'direct'});
  return rows;
 };
 const oldCal58=plans.findIndex(x=>x.id==='strength-calibration');if(oldCal58>=0)plans.splice(oldCal58,1);
