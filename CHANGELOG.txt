@@ -1,3 +1,12 @@
+IRONLOG 5.8.7 — GYM MACHINE CATALOG & RUSSIAN LABELS
+====================================================
+- Expanded the gym exercise library with 29 common chest, back, shoulder, arm, leg, calf and core machine/cable exercises.
+- Added concise Russian explanations to machine display names while preserving stable internal exercise names and historical records.
+- Kept distinct histories for different machine mechanics; no cross-machine weight transfer.
+- Added spine-safety notes to potentially sensitive exercises; catalog presence does not auto-prescribe them.
+- Updated active workout, exercise-picker and exercise-statistic labels; search accepts technical names and Russian display labels.
+- Preserved existing workout history, athlete data, templates, photos, settings and local database keys.
+
 IRONLOG 4.0.0 — AUTONOMOUS OFFLINE INTELLIGENCE
 ================================================
 - Added local deterministic analytics engine; no ChatGPT connection or network calls required.
